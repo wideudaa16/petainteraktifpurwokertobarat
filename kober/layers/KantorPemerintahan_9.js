@@ -1,0 +1,1 @@
+var json_KantorPemerintahan_9 = {"type":"FeatureCollection","name":"KantorPemerintahan_9","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Kantor Kelurahan Kober"},"geometry":{"type":"Point","coordinates":[109.22309425580471,-7.413088305089961]}}]}

@@ -1,0 +1,1 @@
+var json_FasilitasKesehatan_8 = {"type":"FeatureCollection","name":"FasilitasKesehatan_8","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Antares Satwa Care"},"geometry":{"type":"Point","coordinates":[109.222611961838425,-7.415970335428377]}}]}

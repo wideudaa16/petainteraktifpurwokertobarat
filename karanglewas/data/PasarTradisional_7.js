@@ -1,0 +1,1 @@
+var json_PasarTradisional_7 = {"type":"FeatureCollection","name":"PasarTradisional_7","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Pasar Kliwon Karanglewas"},"geometry":{"type":"Point","coordinates":[109.199406866801354,-7.420561292892]}}]}

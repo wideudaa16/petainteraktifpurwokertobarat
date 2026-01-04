@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Peta Interaktif Purwokerto Barat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #667eea;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5568d3;
+    }
+
+    /* Logo Animations */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4); }
+      50% { box-shadow: 0 8px 30px rgba(255, 215, 0, 0.7); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+
+    /* Slide Animations */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInScale {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg); }
+      75% { transform: rotate(-20deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Apply Animations */
+    .logo-container {
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    .logo-glow {
+      animation: logoGlow 2s ease-in-out infinite;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sparkle:nth-child(1) { top: 15%; left: 15%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 75%; left: 85%; animation-delay: 1s; }
+    .sparkle:nth-child(3) { top: 45%; left: 5%; animation-delay: 2s; }
+    .sparkle:nth-child(4) { top: 25%; right: 10%; animation-delay: 1.5s; }
+    .sparkle:nth-child(5) { bottom: 20%; left: 50%; animation-delay: 0.5s; }
+
+    .slide-down {
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 1s ease-out;
+    }
+
+    .slide-in-right {
+      animation: slideInRight 1s ease-out;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .fade-in-scale {
+      animation: fadeInScale 0.8s ease-out;
+    }
+
+    .bounce-in {
+      animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .wave-hand {
+      display: inline-block;
+      animation: wave 2.5s ease-in-out infinite;
+    }
+
+    .pulse-slow {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Card Animations with Delays */
+    .stat-card {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .news-card {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    .news-card:nth-child(1) { animation-delay: 0.15s; }
+    .news-card:nth-child(2) { animation-delay: 0.25s; }
+    .news-card:nth-child(3) { animation-delay: 0.35s; }
+    .news-card:nth-child(4) { animation-delay: 0.45s; }
+
+    .gallery-item {
+      opacity: 0;
+      animation: fadeInScale 0.8s ease-out forwards;
+    }
+    .gallery-item:nth-child(1) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.35s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.5s; }
+
+    /* Button & Card Effects */
+    .btn-hover {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-hover::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-hover:hover::before {
+      width: 350px;
+      height: 350px;
+    }
+
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .card-hover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.4s;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      pointer-events: none;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .card-hover:hover::after {
+      opacity: 1;
+    }
+
+    /* Image Hover Effects */
+    .image-zoom {
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+
+    .image-zoom img {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-zoom:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 3% auto;
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      width: 90%;
+      max-width: 700px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #999;
+      transition: all 0.3s;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .close-modal:hover {
+      color: #333;
+      background: #f3f4f6;
+      transform: rotate(90deg);
+    }
+
+    /* Hero Gradient */
+    .hero-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Particles */
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: particleFloat 25s linear infinite;
+    }
+
+    .particle:nth-child(1) { left: 10%; width: 8px; height: 8px; animation-delay: 0s; animation-duration: 20s; }
+    .particle:nth-child(2) { left: 25%; width: 12px; height: 12px; animation-delay: 3s; animation-duration: 25s; }
+    .particle:nth-child(3) { left: 50%; width: 6px; height: 6px; animation-delay: 6s; animation-duration: 22s; }
+    .particle:nth-child(4) { left: 70%; width: 10px; height: 10px; animation-delay: 9s; animation-duration: 28s; }
+    .particle:nth-child(5) { left: 85%; width: 8px; height: 8px; animation-delay: 12s; animation-duration: 24s; }
+    .particle:nth-child(6) { left: 40%; width: 7px; height: 7px; animation-delay: 2s; animation-duration: 26s; }
+    .particle:nth-child(7) { left: 60%; width: 9px; height: 9px; animation-delay: 5s; animation-duration: 23s; }
+
+    /* Image placeholder */
+    .feature-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1rem;
+    }
+
+    /* Scroll to top button */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+
+    .scroll-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .scroll-to-top.show {
+      display: flex;
+    }
+
+    /* Badge styles */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section divider */
+    .section-divider {
+      height: 4px;
+      width: 80px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Line clamp */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-clamp: 3;
+    }
+
+    /* Logo clean style */
+    .logo-clean {
+      background: white;
+      border-radius: 50%;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-clean img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Hero logo container */
+    .hero-logo-container {
+      background: white;
+      border-radius: 50%;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+      overflow: hidden;
+      padding: 25px;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+  </style>
+</head>
+<body class="h-full">
+  <div class="w-full h-full" id="app-wrapper">
+    <!-- Navigation - Updated to match Tentang page -->
+    <nav class="slide-down glass-effect shadow-lg sticky top-0 z-50" id="navbar">
+      <div class="px-6 py-4">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-map-marked-alt text-3xl text-blue-600"></i>
+            <h1 class="text-2xl font-bold gradient-text">Peta Interaktif Purwokerto Barat</h1>
+          </div>
+          <div class="flex gap-3 flex-wrap">
+            <a href="index.html" class="px-5 py-2.5 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg">
+              <i class="fas fa-home mr-2"></i>Beranda
+            </a>
+            <a href="kecamatan/kecamatan.html" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+              <i class="fas fa-map mr-2"></i>Peta Kecamatan
+            </a>
+            <div class="relative" id="dropdown-container">
+              <button onclick="toggleDropdown()" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all">
+                <i class="fas fa-layer-group mr-2"></i>Peta Desa ▾
+              </button>
+              <div id="dropdown" class="hidden absolute right-0 mt-2 w-64 glass-effect rounded-xl shadow-2xl overflow-hidden z-10">
+                <a href="kober/kober.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kober</a>
+                <a href="kedungwuluh/kedungwuluh.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kedungwuluh</a>
+                <a href="pasirmuncang/pasirmuncang.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Muncang</a>
+                <a href="rejasari/rejasari.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Rejasari</a>
+                <a href="bantarsoka/bantarsoka.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Bantarsoka</a>
+                <a href="pasirkidul/pasirkidul.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Kidul</a>
+                <a href="karanglewas/karanglewas.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Karanglewas Lor</a>
+              </div>
+            </div>
+            <a href="tentang.html" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+              <i class="fas fa-info-circle mr-2"></i>Tentang
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="px-6 py-8" id="main-content">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Hero Section with Enhanced Design -->
+        <div class="hero-gradient rounded-3xl p-8 md:p-12 mb-12 text-white shadow-2xl relative">
+          <!-- Particles Background -->
+          <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+          
+          <!-- Sparkles -->
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          
+          <div class="flex items-center justify-between flex-wrap gap-8 relative z-10">
+            <div class="flex-1 min-w-[280px]">
+              <div class="badge bg-white/20 backdrop-blur-sm text-white mb-4 bounce-in">
+                Portal Resmi Kecamatan
+              </div>
+              <h2 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+                Selamat Datang <span class="wave-hand">👋</span>
+                <br/>di Kecamatan Purwokerto Barat
+              </h2>
+              <p class="text-lg md:text-xl opacity-95 mb-6 leading-relaxed slide-in-left">
+                Portal Informasi & Peta Interaktif Wilayah Kabupaten Banyumas
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href="kecamatan/kecamatan.html" class="inline-block bg-white text-purple-600 px-6 md:px-8 py-3 rounded-xl font-bold hover:bg-opacity-95 transition-all hover:scale-105 btn-hover shadow-xl">
+                  🗺️ Lihat Peta Kecamatan
+                </a>
+                <a href="tentang.html" class="inline-block bg-white/20 backdrop-blur-sm text-white px-6 md:px-8 py-3 rounded-xl font-bold hover:bg-white/30 transition-all hover:scale-105 btn-hover border-2 border-white/50">
+                  📊 Info Lengkap
+                </a>
+              </div>
+            </div>
+            <div class="slide-in-right">
+              <div class="hero-logo-container pulse-slow">
+                <img src="image/logo-banyumas.png" alt="Logo Kabupaten Banyumas" style="width: 100%; height: 100%; object-fit: contain;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div id="info" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
+          <div class="stat-card card-hover bg-white rounded-2xl p-4 md:p-6 shadow-xl text-center cursor-pointer group" onclick="showStatDetail('penduduk')">
+            <div class="text-4xl md:text-5xl mb-3 pulse-slow">👥</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-2 text-gray-800 counter" data-target="85432">0</h3>
+            <p class="text-xs md:text-sm text-gray-600 font-medium mb-2">Total Penduduk</p>
+            <div class="text-xs text-blue-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Klik untuk detail →</div>
+          </div>
+          
+          <div class="stat-card card-hover bg-white rounded-2xl p-4 md:p-6 shadow-xl text-center cursor-pointer group" onclick="showStatDetail('desa')">
+            <div class="text-4xl md:text-5xl mb-3 pulse-slow" style="animation-delay: 0.3s;">🏘️</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-2 text-gray-800 counter" data-target="7">0</h3>
+            <p class="text-xs md:text-sm text-gray-600 font-medium mb-2">Kelurahan/Desa</p>
+            <div class="text-xs text-blue-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Klik untuk detail →</div>
+          </div>
+          
+          <div class="stat-card card-hover bg-white rounded-2xl p-4 md:p-6 shadow-xl text-center cursor-pointer group" onclick="showStatDetail('luas')">
+            <div class="text-4xl md:text-5xl mb-3 pulse-slow" style="animation-delay: 0.6s;">📏</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-2 text-gray-800">23,4 km²</h3>
+            <p class="text-xs md:text-sm text-gray-600 font-medium mb-2">Luas Wilayah</p>
+            <div class="text-xs text-blue-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Klik untuk detail →</div>
+          </div>
+          
+          <div class="stat-card card-hover bg-white rounded-2xl p-4 md:p-6 shadow-xl text-center cursor-pointer group" onclick="showStatDetail('umkm')">
+            <div class="text-4xl md:text-5xl mb-3 pulse-slow" style="animation-delay: 0.9s;">🏪</div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-2 text-gray-800 counter" data-target="245">0</h3>
+            <p class="text-xs md:text-sm text-gray-600 font-medium mb-2">UMKM Aktif</p>
+            <div class="text-xs text-blue-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Klik untuk detail →</div>
+          </div>
+        </div>
+
+        <!-- Featured Image Section -->
+        <div class="mb-12 fade-in-up">
+          <div class="text-center mb-8">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">🏙️ Kecamatan Purwokerto Barat</h3>
+            <div class="section-divider"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto">Wilayah strategis dengan pembangunan infrastruktur modern dan masyarakat yang dinamis</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="image-zoom card-hover bg-gray-200 rounded-2xl overflow-hidden shadow-lg h-64">
+              <img src="image/view.jpg" alt="Kantor Kecamatan" class="feature-img" onerror="this.src='https://via.placeholder.com/800x600/667eea/ffffff?text=Kantor+Kecamatan'">
+            </div>
+            <div class="image-zoom card-hover bg-gray-200 rounded-2xl overflow-hidden shadow-lg h-64">
+              <img src="image/kantor-kecamatan.jpg" alt="Pemukiman Warga" class="feature-img" onerror="this.src='https://via.placeholder.com/800x600/e8f4f8/333333?text=Pemukiman+Warga'">
+            </div>
+            <div class="image-zoom card-hover bg-gray-200 rounded-2xl overflow-hidden shadow-lg h-64">
+              <img src="image/Purwokerto.webp" alt="Area Hijau" class="feature-img" onerror="this.src='https://via.placeholder.com/800x600/f0f8e8/333333?text=Area+Hijau'">
+            </div>
+          </div>
+        </div>
+
+        <!-- News Section -->
+        <div class="mb-12">
+          <div class="text-center mb-8 fade-in-scale">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">📰 Berita Terkini</h3>
+            <div class="section-divider"></div>
+            <p class="text-gray-600">Update informasi dan kegiatan terbaru di Kecamatan Purwokerto Barat</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+            <!-- News Cards (keeping all original content) -->
+            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news1')">
+              <div class="image-zoom relative h-56 bg-gray-200">
+                <img src="image/Museum-BRI.webp" alt="Revitalisasi Museum BRI" class="feature-img">
+                <div class="absolute top-4 right-4 badge bg-blue-600 text-white shadow-lg">TERBARU</div>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="badge bg-blue-100 text-blue-800">Kedungwuluh</span>
+                  <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 2 hari lalu</span>
+                </div>
+                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors">Revitalisasi Museum Bank BRI sebagai Ikon Wisata Sejarah</h4>
+                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Pemerintah setempat bersama pihak terkait mulai menjalankan rencana renovasi besar untuk Museum Bank Rakyat Indonesia (BRI). Langkah revitalisasi ini bertujuan untuk mempermodern fasilitas museum tanpa menghilangkan nilai historis dari bangunan aslinya.</p>
+                <button class="font-bold flex items-center gap-2 text-blue-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+              </div>
+            </div>
+            
+            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news2')">
+              <div class="image-zoom relative h-56 bg-gray-200">
+                <img src="image/sandal-bandol.jpg" alt="Sentra Kerajinan" class="feature-img">
+                <div class="absolute top-4 right-4 badge bg-purple-600 text-white shadow-lg">POPULER</div>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="badge bg-purple-100 text-purple-800">Pasir Kidul</span>
+                  <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 3 hari lalu</span>
+                </div>
+                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-purple-600 transition-colors">Sentra Kerajinan Sandal Bandol Pasir Kidul Tembus Pasar Digital</h4>
+                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Kerajinan Sandal Bandol (Ban Bodol), yang menjadi produk unggulan khas Pasir Kidul, kini mulai merambah ekosistem digital. Para pengrajin lokal terus berinovasi memanfaatkan limbah ban bekas menjadi alas kaki berkualitas tinggi yang diminati pasar luas.</p>
+                <button class="font-bold flex items-center gap-2 text-purple-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+              </div>
+            </div>
+            
+            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news3')">
+              <div class="image-zoom relative h-56 bg-gray-200">
+                <img src="image/museum-jensud.jpeg" alt="Edukasi" class="feature-img">
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="badge bg-green-100 text-green-800">Karanglewas</span>
+                  <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 5 hari lalu</span>
+                </div>
+                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-green-600 transition-colors">Peningkatan Kunjungan Edukasi di Museum Jenderal Soedirman</h4>
+                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Museum Panglima Besar TNI Jenderal Soedirman yang terletak di Karanglewas terus menjadi destinasi utama wisata sejarah bagi masyarakat dan pelajar. Sebagai monumen peringatan jasa pahlawan nasional, museum ini menawarkan pengalaman edukasi yang mendalam mengenai perjuangan kemerdekaan Indonesia.</p>
+                <button class="font-bold flex items-center gap-2 text-green-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+              </div>
+            </div>
+            
+            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news4')">
+              <div class="image-zoom relative h-56 bg-gray-200">
+                <img src="image/taman-rasam.jpg" alt="Edukasi dan Rekreasi" class="feature-img">
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="badge bg-orange-100 text-orange-800">Kober</span>
+                  <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 1 minggu lalu</span>
+                </div>
+                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-orange-600 transition-colors">Edukasi dan Rekreasi Unik di Taman Rasam Kober</h4>
+                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Taman Rasam kini menjadi salah satu destinasi favorit masyarakat Kober untuk mengisi waktu luang bersama keluarga. Menawarkan konsep ruang terbuka hijau yang edukatif, taman ini menyuguhkan pemandangan unik karena letaknya yang bersinggungan langsung dengan jalur rel kereta api.</p>
+                <button class="font-bold flex items-center gap-2 text-orange-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="mb-12">
+          <div class="text-center mb-8 fade-in-scale">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">📸 Galeri Kegiatan</h3>
+            <div class="section-divider"></div>
+            <p class="text-gray-600">Dokumentasi kegiatan dan momen penting di Kecamatan Purwokerto Barat</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(1)">
+              <div class="image-zoom h-72 bg-gray-200">
+                <img src="image/rapat-musrenbang.jpg" alt="rapat-musrenbang" class="feature-img">
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                <div class="text-center">
+                  <p class="text-white font-bold text-lg mb-2">Rapat Musrenbang</p>
+                  <span class="text-white text-sm">🔍 Lihat Detail</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(2)">
+              <div class="image-zoom h-72 bg-gray-200">
+                <img src="image/kirab-pusaka.jpg" alt="Festival HUT RI" class="feature-img">
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                <div class="text-center">
+                  <p class="text-white font-bold text-lg mb-2">Festival HUT Banyumas</p>
+                  <span class="text-white text-sm">🔍 Lihat Detail</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(3)">
+              <div class="image-zoom h-72 bg-gray-200">
+                <img src="image/workshop.jpg" alt="workshop" class="feature-img">
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                <div class="text-center">
+                  <p class="text-white font-bold text-lg mb-2">workshop</p>
+                  <span class="text-white text-sm">🔍 Lihat Detail</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vision & Mission Section -->
+        <div id="tentang" class="glass-effect rounded-3xl p-8 md:p-10 shadow-xl mb-12 fade-in-up">
+          <div class="text-center mb-8">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">🎯 Visi & Misi</h3>
+            <div class="section-divider"></div>
+            <p class="text-gray-600">Komitmen Kecamatan Purwokerto Barat untuk masa depan yang lebih baik</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="p-6 md:p-8 rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%); border: 2px solid rgba(102, 126, 234, 0.2);">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-2xl">✨</div>
+                <h4 class="text-2xl font-bold text-gray-800">Visi</h4>
+              </div>
+              <p class="text-base md:text-lg text-gray-700 leading-relaxed italic font-medium">
+                "Terwujudnya Pelayanan Prima Menuju Kepuasan Masyarakat"
+              </p>
+            </div>
+            
+            <div class="p-6 md:p-8 rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%); border: 2px solid rgba(240, 147, 251, 0.2);">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-2xl">🎯</div>
+                <h4 class="text-2xl font-bold text-gray-800">Misi</h4>
+              </div>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start gap-3">
+                  <span class="text-2xl flex-shrink-0">✓</span> 
+                  <span>Melayani dengan "CERIA": Cermat, Efisien, Ramah, Informatif, dan Amanah</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-2xl flex-shrink-0">✓</span> 
+                  <span>Bersama masyarakat memperkuat kelembagaan desa untuk pelayanan optimal</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-2xl flex-shrink-0">✓</span> 
+                  <span>Penyelenggaraan pemerintahan dan pembangunan yang partisipatif</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-2xl flex-shrink-0">✓</span> 
+                  <span>Memberdayakan masyarakat untuk meningkatkan kesejahteraan</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-2xl flex-shrink-0">✓</span> 
+                  <span>Mewujudkan pemerintahan desa yang tertib dan berwibawa</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links Section -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer">
+            <div class="text-5xl mb-4">📋</div>
+            <h4 class="text-xl font-bold mb-2 gradient-text">Layanan Publik</h4>
+            <p class="text-gray-600 mb-4 text-sm">Akses informasi layanan administrasi</p>
+            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+              Lihat Layanan →
+            </button>
+          </div>
+          
+          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer" style="animation-delay: 0.15s;">
+            <div class="text-5xl mb-4">📞</div>
+            <h4 class="text-xl font-bold mb-2 gradient-text">Kontak Darurat</h4>
+            <p class="text-gray-600 mb-4 text-sm">Hubungi layanan darurat</p>
+            <button class="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+              Hubungi Kami →
+            </button>
+          </div>
+          
+          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer" style="animation-delay: 0.3s;">
+            <div class="text-5xl mb-4">📄</div>
+            <h4 class="text-xl font-bold mb-2 gradient-text">Dokumen Publik</h4>
+            <p class="text-gray-600 mb-4 text-sm">Download formulir penting</p>
+            <button class="bg-gradient-to-r from-pink-500 to-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+              Download →
+            </button>
+          </div>
+        </div>
+
+        <!-- Footer - Updated to match Tentang page -->
+        <footer class="glass-effect rounded-3xl shadow-2xl overflow-hidden">
+          <div class="p-8 md:p-12">
+            <div class="grid md:grid-cols-12 gap-8 mb-8">
+              <!-- About Section -->
+              <div class="md:col-span-4">
+                <div class="flex items-center gap-3 mb-6">
+                  <i class="fas fa-map-marked-alt text-4xl text-indigo-600"></i>
+                  <div>
+                    <h4 class="text-xl font-bold gradient-text">Peta Interaktif</h4>
+                    <p class="text-sm text-gray-500">Purwokerto Barat</p>
+                  </div>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-6 text-sm">
+                  Portal informasi resmi dan peta interaktif Kecamatan Purwokerto Barat, Kabupaten Banyumas, Provinsi Jawa Tengah.
+                </p>
+                <div class="flex gap-3">
+                  <a href="#" class="social-icon w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 rounded-xl flex items-center justify-center transition-all shadow-lg" title="Facebook">
+                    <i class="fab fa-facebook-f text-white text-lg"></i>
+                  </a>
+                  <a href="#" class="social-icon w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl flex items-center justify-center transition-all shadow-lg" title="Instagram">
+                    <i class="fab fa-instagram text-white text-lg"></i>
+                  </a>
+                  <a href="#" class="social-icon w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 rounded-xl flex items-center justify-center transition-all shadow-lg" title="Twitter">
+                    <i class="fab fa-twitter text-white text-lg"></i>
+                  </a>
+                  <a href="#" class="social-icon w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 rounded-xl flex items-center justify-center transition-all shadow-lg" title="YouTube">
+                    <i class="fab fa-youtube text-white text-lg"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Quick Links -->
+              <div class="md:col-span-3">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2 text-gray-800">
+                  <i class="fas fa-link text-indigo-600"></i> Navigasi Cepat
+                </h4>
+                <ul class="space-y-2">
+                  <li><a href="index.html" class="text-gray-600 hover:text-indigo-600 transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm"><i class="fas fa-chevron-right text-xs"></i> Beranda</a></li>
+                  <li><a href="kecamatan/kecamatan.html" class="text-gray-600 hover:text-indigo-600 transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm"><i class="fas fa-chevron-right text-xs"></i> Peta Kecamatan</a></li>
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm"><i class="fas fa-chevron-right text-xs"></i> Peta Desa</a></li>
+                  <li><a href="#info" class="text-gray-600 hover:text-indigo-600 transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm"><i class="fas fa-chevron-right text-xs"></i> Berita</a></li>
+                  <li><a href="tentang.html" class="text-gray-600 hover:text-indigo-600 transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm"><i class="fas fa-chevron-right text-xs"></i> Tentang</a></li>
+                </ul>
+              </div>
+              
+              <!-- Services -->
+              <div class="md:col-span-2">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2 text-gray-800">
+                  <i class="fas fa-cog text-indigo-600"></i> Layanan
+                </h4>
+                <ul class="space-y-2">
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors text-sm block">Administrasi</a></li>
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors text-sm block">Perizinan</a></li>
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors text-sm block">Pengaduan</a></li>
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors text-sm block">Informasi Publik</a></li>
+                  <li><a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors text-sm block">Download</a></li>
+                </ul>
+              </div>
+              
+              <!-- Contact -->
+              <div class="md:col-span-3">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2 text-gray-800">
+                  <i class="fas fa-map-marker-alt text-indigo-600"></i> Kontak
+                </h4>
+                <ul class="space-y-3 text-gray-600 text-sm">
+                  <li class="flex items-start gap-2">
+                    <i class="fas fa-building flex-shrink-0 mt-1 text-indigo-600"></i>
+                    <span>Jl. H. Mashuri No. 37, Kalibogor, Rejasari 53134</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fas fa-phone text-indigo-600"></i>
+                    <a href="tel:(0281) 635542" class="hover:text-indigo-600 transition-colors">(0281) 635542</a>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fas fa-envelope text-indigo-600"></i>
+                    <a href="mailto:pwtbaratkec@yahoo.co.id" class="hover:text-indigo-600 transition-colors break-all">pwtbaratkec@yahoo.co.id</a>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fas fa-clock flex-shrink-0 mt-1 text-indigo-600"></i>
+                    <span>Senin-Kamis: 08.00-16.00 WIB<br>Jumat: 08.00-13.00 WIB</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-200 pt-6">
+              <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm text-center md:text-left">
+                  © 2026 Kecamatan Purwokerto Barat. All rights reserved.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+                  <a href="#" class="hover:text-indigo-600 transition-colors">Kebijakan Privasi</a>
+                  <span class="hidden md:inline">•</span>
+                  <a href="#" class="hover:text-indigo-600 transition-colors">Syarat & Ketentuan</a>
+                  <span class="hidden md:inline">•</span>
+                  <a href="#" class="hover:text-indigo-600 transition-colors">Sitemap</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up text-xl"></i>
+  </div>
+
+  <!-- Modals (keeping all original modals and their content) -->
+  <div id="newsModal" class="modal" onclick="closeModal('newsModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-modal" onclick="closeModal('newsModal')">&times;</span>
+      <h2 id="modalTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
+      <div id="modalContent" class="text-gray-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="modal" onclick="closeModal('galleryModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-modal" onclick="closeModal('galleryModal')">&times;</span>
+      <h2 id="galleryTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
+      <div id="galleryContent" class="text-gray-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <div id="statModal" class="modal" onclick="closeModal('statModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close-modal" onclick="closeModal('statModal')">&times;</span>
+      <h2 id="statTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
+      <div id="statContent" class="text-gray-700 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // All original JavaScript functions preserved
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      if (dropdown) dropdown.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function(event) {
+      const dropdownContainer = document.getElementById('dropdown-container');
+      const dropdown = document.getElementById('dropdown');
+      if (dropdown && dropdownContainer && !dropdownContainer.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    function animateCounter() {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters || counters.length === 0) return;
+      
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        if (isNaN(target)) return;
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.textContent = Math.floor(current).toLocaleString('id-ID');
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target.toLocaleString('id-ID');
+          }
+        };
+        updateCounter();
+      });
+    }
+
+    let hasAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAnimated) {
+          hasAnimated = true;
+          animateCounter();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.style.display = 'none';
+    }
+
+    function openNewsModal(newsId) {
+      const modal = document.getElementById('newsModal');
+      const title = document.getElementById('modalTitle');
+      const content = document.getElementById('modalContent');
+      
+      const newsData = {
+        news1: {
+          title: 'Pembangunan Jalan Baru Tahap 2',
+          content: '<div class="space-y-4"><p class="text-gray-600 text-sm mb-4">📍 Kober • 🕒 2 hari lalu</p><p>Pemerintah Desa Kober melanjutkan proyek pembangunan infrastruktur...</p></div>'
+        }
+      };
+      
+      if (newsData[newsId]) {
+        title.textContent = newsData[newsId].title;
+        content.innerHTML = newsData[newsId].content;
+        modal.style.display = 'block';
+      }
+    }
+
+    function openGalleryModal(id) {
+      const modal = document.getElementById('galleryModal');
+      modal.style.display = 'block';
+    }
+
+    function showStatDetail(type) {
+      const modal = document.getElementById('statModal');
+      modal.style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const statsSection = document.querySelector('.grid.grid-cols-2');
+      if (statsSection) observer.observe(statsSection);
+      
+      const scrollBtn = document.getElementById('scrollToTop');
+      if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.pageYOffset > 300) {
+            scrollBtn.classList.add('show');
+          } else {
+            scrollBtn.classList.remove('show');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

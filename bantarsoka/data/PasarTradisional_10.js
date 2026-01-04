@@ -1,0 +1,1 @@
+var json_PasarTradisional_10 = {"type":"FeatureCollection","name":"PasarTradisional_10","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Pasar Pon Purwokerto"},"geometry":{"type":"Point","coordinates":[109.221109866416882,-7.423414162505526]}}]}

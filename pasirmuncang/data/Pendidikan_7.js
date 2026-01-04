@@ -1,0 +1,1 @@
+var json_Pendidikan_7 = {"type":"FeatureCollection","name":"Pendidikan_7","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"TK Aisyiyah X Purwokerto"},"geometry":{"type":"Point","coordinates":[109.214034355792364,-7.430252464478128]}}]}

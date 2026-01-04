@@ -1,0 +1,1 @@
+var json_KantorPemerintahan_7 = {"type":"FeatureCollection","name":"KantorPemerintahan_7","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Kantor Kelurahan Kedungwuluh"},"geometry":{"type":"Point","coordinates":[109.228614715080113,-7.42074200146955]}}]}

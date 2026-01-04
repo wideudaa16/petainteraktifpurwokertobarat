@@ -1,0 +1,1 @@
+var json_Lapangan_5 = {"type":"FeatureCollection","name":"Lapangan_5","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Lapangan Kelurahan Rejasari"},"geometry":{"type":"Point","coordinates":[109.216398695920489,-7.423254777704126]}}]}

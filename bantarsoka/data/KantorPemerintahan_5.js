@@ -1,0 +1,1 @@
+var json_KantorPemerintahan_5 = {"type":"FeatureCollection","name":"KantorPemerintahan_5","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Kantor Kelurahan Bantarsoka"},"geometry":{"type":"Point","coordinates":[109.221957665607036,-7.426539261710237]}}]}

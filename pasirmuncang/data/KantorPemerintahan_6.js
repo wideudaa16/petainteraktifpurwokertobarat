@@ -1,0 +1,1 @@
+var json_KantorPemerintahan_6 = {"type":"FeatureCollection","name":"KantorPemerintahan_6","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Kantor Kelurahan Pasirmuncang"},"geometry":{"type":"Point","coordinates":[109.213071338849872,-7.430107589189579]}}]}

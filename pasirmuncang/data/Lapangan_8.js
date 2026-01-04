@@ -1,0 +1,1 @@
+var json_Lapangan_8 = {"type":"FeatureCollection","name":"Lapangan_8","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Lapangan Desa Pasir Muncang"},"geometry":{"type":"Point","coordinates":[109.217198329890536,-7.430177690141615]}}]}

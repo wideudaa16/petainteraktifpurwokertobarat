@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang - Peta Purwokerto Barat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Smooth Scrollbar - dari Beranda */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #667eea;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5568d3;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+      50% { box-shadow: 0 0 0 20px rgba(79, 70, 229, 0); }
+    }
+
+    /* Animasi slideDown untuk navbar - dari Beranda */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .slide-down {
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .animate-pulse-ring {
+      animation: pulse 2s infinite;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+    .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+    .stagger-item:nth-child(7) { animation-delay: 0.7s; }
+    .stagger-item:nth-child(8) { animation-delay: 0.8s; }
+
+    /* Button hover effect - dari Beranda */
+    .btn-hover {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-hover::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-hover:hover::before {
+      width: 350px;
+      height: 350px;
+    }
+
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .objective-card {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .objective-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .objective-card:hover::before {
+      left: 100%;
+    }
+
+    .objective-card:hover {
+      transform: translateX(8px);
+      border-left-width: 6px;
+    }
+
+    .profile-image {
+      transition: transform 0.5s ease;
+    }
+
+    .profile-card:hover .profile-image {
+      transform: scale(1.03);
+    }
+
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .info-badge {
+      transition: all 0.3s ease;
+    }
+
+    .info-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Photo container */
+    .photo-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto;
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 4px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.5rem;
+      background: white;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .student-badge {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 8px 24px;
+      border-radius: 9999px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* Section divider - dari Beranda */
+    .section-divider {
+      height: 4px;
+      width: 80px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Card hover effect - dari Beranda */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .card-hover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.4s;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      pointer-events: none;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .card-hover:hover::after {
+      opacity: 1;
+    }
+
+    /* Scroll to top button - dari Beranda */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+
+    .scroll-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .scroll-to-top.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="h-full">
+  <div class="w-full min-h-full" id="app-wrapper">
+    <!-- Navigation - dengan animasi slide-down -->
+    <nav class="slide-down glass-effect shadow-lg sticky top-0 z-50" id="navbar">
+      <div class="px-6 py-4">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-map-marked-alt text-3xl text-blue-600"></i>
+            <h1 class="text-2xl font-bold gradient-text">Peta Interaktif Purwokerto Barat</h1>
+          </div>
+          <div class="flex gap-3 flex-wrap">
+            <a href="index.html" class="btn-hover px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+              <i class="fas fa-home mr-2"></i>Beranda
+            </a>
+            <a href="kecamatan/kecamatan.html" class="btn-hover px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+              <i class="fas fa-map mr-2"></i>Peta Kecamatan
+            </a>
+            <div class="relative" id="dropdown-container">
+              <button onclick="toggleDropdown()" class="btn-hover px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all">
+                <i class="fas fa-layer-group mr-2"></i>Peta Desa ▾
+              </button>
+              <div id="dropdown" class="hidden absolute right-0 mt-2 w-64 glass-effect rounded-xl shadow-2xl overflow-hidden z-10">
+                <a href="kober/kober.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kober</a>
+                <a href="kedungwuluh/kedungwuluh.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kedungwuluh</a>
+                <a href="pasirmuncang/pasirmuncang.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Muncang</a>
+                <a href="rejasari/rejasari.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Rejasari</a>
+                <a href="bantarsoka/bantarsoka.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Bantarsoka</a>
+                <a href="pasirkidul/pasirkidul.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Kidul</a>
+                <a href="karanglewas/karanglewas.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Karanglewas Lor</a>
+              </div>
+            </div>
+            <a href="tentang.html" class="btn-hover px-5 py-2.5 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg">
+              <i class="fas fa-info-circle mr-2"></i>Tentang
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="px-6 py-12" id="main-content">
+      <div class="max-w-7xl mx-auto">
+        <!-- Hero Header -->
+        <div class="text-center mb-16 stagger-item">
+          <div class="inline-block mb-6 animate-float">
+            <div class="w-24 h-24 mx-auto bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl animate-pulse-ring">
+              <i class="fas fa-info-circle text-5xl text-white"></i>
+            </div>
+          </div>
+          <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-4">Tentang Website</h2>
+          <p class="text-xl text-gray-700 max-w-3xl mx-auto">Sistem Informasi Geografis Interaktif Kecamatan Purwokerto Barat</p>
+        </div>
+
+        <!-- Developer Profile Card -->
+        <div class="mb-16 stagger-item">
+          <div class="max-w-6xl mx-auto profile-card">
+            <div class="glass-effect rounded-3xl shadow-2xl overflow-hidden card-hover">
+              <div class="grid md:grid-cols-5 gap-0">
+                <!-- Photo Section -->
+                <div class="md:col-span-2 bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
+                  <div class="text-center">
+                    <div class="photo-container mb-8">
+                      <div class="photo-frame profile-image">
+                        <div class="photo-inner">
+                          <img src="image/profil.jpg" alt="Septiana Widya Saputri" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600" style="display:none;">
+                            <i class="fas fa-user-graduate text-8xl text-white"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="student-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Student</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Info Section -->
+                <div class="md:col-span-3 p-8 md:p-10">
+                  <!-- Name & Title -->
+                  <div class="mb-8">
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-indigo-600 mb-3">Septiana Widya Saputri</h3>
+                    <div class="flex items-center gap-2 text-gray-600 text-lg md:text-xl">
+                      <i class="fas fa-graduation-cap text-indigo-600"></i>
+                      <span>Mahasiswa Information System</span>
+                    </div>
+                  </div>
+
+                  <!-- Info Grid -->
+                  <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- NIM -->
+                    <div class="info-badge bg-gradient-to-r from-indigo-50 to-indigo-100 rounded-2xl p-5 border-l-4 border-indigo-600">
+                      <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                          <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-id-card text-white text-xl"></i>
+                          </div>
+                        </div>
+                        <div>
+                          <p class="text-sm text-gray-500 font-semibold mb-1">NIM</p>
+                          <p class="text-xl font-bold text-gray-800">23SA21A132</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Universitas -->
+                    <div class="info-badge bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl p-5 border-l-4 border-purple-600">
+                      <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                          <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-university text-white text-xl"></i>
+                          </div>
+                        </div>
+                        <div>
+                          <p class="text-sm text-gray-500 font-semibold mb-1">Universitas</p>
+                          <p class="text-base md:text-lg font-bold text-gray-800">Universitas Amikom Purwokerto</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Program Studi -->
+                    <div class="info-badge bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-5 border-l-4 border-blue-600">
+                      <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                          <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-book text-white text-xl"></i>
+                          </div>
+                        </div>
+                        <div>
+                          <p class="text-sm text-gray-500 font-semibold mb-1">Program Studi</p>
+                          <p class="text-base md:text-lg font-bold text-gray-800">Sistem Informasi</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Angkatan -->
+                    <div class="info-badge bg-gradient-to-r from-pink-50 to-pink-100 rounded-2xl p-5 border-l-4 border-pink-600">
+                      <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                          <div class="w-12 h-12 bg-pink-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-calendar-alt text-white text-xl"></i>
+                          </div>
+                        </div>
+                        <div>
+                          <p class="text-sm text-gray-500 font-semibold mb-1">Angkatan</p>
+                          <p class="text-xl font-bold text-gray-800">2023</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Hubungi Saya Section -->
+                  <div class="border-t border-gray-200 pt-6">
+                    <div class="flex items-center gap-2 mb-5">
+                      <i class="fas fa-link text-2xl text-indigo-600"></i>
+                      <h4 class="text-xl md:text-2xl font-bold text-indigo-600">Hubungi Saya</h4>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <!-- Email -->
+                      <a href="septianawidyasaputri16@gmail" class="social-icon flex flex-col items-center gap-2 p-4 bg-gray-100 rounded-xl hover:bg-indigo-600 hover:text-white transition-all">
+                        <i class="fas fa-envelope text-2xl"></i>
+                        <span class="text-xs md:text-sm font-semibold">Email</span>
+                      </a>
+                      <!-- GitHub -->
+                      <a href="#" class="social-icon flex flex-col items-center gap-2 p-4 bg-gray-100 rounded-xl hover:bg-gray-800 hover:text-white transition-all">
+                        <i class="wideudaa16"></i>
+                        <span class="text-xs md:text-sm font-semibold">GitHub</span>
+                      </a>
+                      <!-- LinkedIn -->
+                      <a href="#" class="social-icon flex flex-col items-center gap-2 p-4 bg-gray-100 rounded-xl hover:bg-blue-700 hover:text-white transition-all">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                        <span class="text-xs md:text-sm font-semibold">LinkedIn</span>
+                      </a>
+                      <!-- Instagram -->
+                      <a href="#" class="social-icon flex flex-col items-center gap-2 p-4 bg-gray-100 rounded-xl hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 hover:text-white transition-all">
+                        <i class="wideudaaa"></i>
+                        <span class="text-xs md:text-sm font-semibold">Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tujuan Website -->
+        <div class="mb-16">
+          <div class="text-center mb-12 stagger-item">
+            <div class="inline-block mb-4">
+              <span class="text-6xl animate-float">🎯</span>
+            </div>
+            <h3 class="text-4xl md:text-5xl font-bold gradient-text mb-3">Tujuan Website</h3>
+            <div class="section-divider"></div>
+            <p class="text-lg md:text-xl text-gray-700">Mengapa website ini dikembangkan?</p>
+          </div>
+
+          <div class="grid gap-6 max-w-5xl mx-auto">
+            <!-- Tujuan 1 -->
+            <div class="objective-card glass-effect rounded-2xl p-6 md:p-8 border-l-4 border-blue-500 shadow-xl stagger-item card-hover">
+              <div class="flex items-start gap-4 md:gap-6">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-map-marked-alt text-2xl md:text-3xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-xl md:text-2xl font-bold text-gray-800 mb-3">Visualisasi Wilayah yang Interaktif</h4>
+                  <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                    Menyediakan peta interaktif yang memudahkan masyarakat dalam memahami batas wilayah, lokasi penting, dan informasi geografis Kecamatan Purwokerto Barat secara visual dan intuitif. Dengan teknologi QGIS, informasi spasial disajikan secara akurat dan mudah dipahami oleh semua kalangan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tujuan 2 -->
+            <div class="objective-card glass-effect rounded-2xl p-6 md:p-8 border-l-4 border-purple-500 shadow-xl stagger-item card-hover">
+              <div class="flex items-start gap-4 md:gap-6">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-database text-2xl md:text-3xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-xl md:text-2xl font-bold text-gray-800 mb-3">Pusat Informasi Kecamatan Terpadu</h4>
+                  <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                    Menjadi portal informasi terpadu mengenai data demografis, berita, kegiatan, program pembangunan, dan berbagai informasi penting lainnya di setiap desa. Meningkatkan transparansi dan komunikasi antara pemerintah kecamatan dengan masyarakat secara efektif.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tujuan 3 -->
+            <div class="objective-card glass-effect rounded-2xl p-6 md:p-8 border-l-4 border-green-500 shadow-xl stagger-item card-hover">
+              <div class="flex items-start gap-4 md:gap-6">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-users text-2xl md:text-3xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-xl md:text-2xl font-bold text-gray-800 mb-3">Meningkatkan Keterlibatan Masyarakat</h4>
+                  <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                    Memberikan akses mudah kepada masyarakat untuk mengenal wilayah mereka lebih baik, meningkatkan kesadaran geografis, dan mendorong partisipasi aktif dalam pembangunan daerah. Masyarakat dapat lebih mudah memahami potensi dan tantangan wilayahnya.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tujuan 4 -->
+            <div class="objective-card glass-effect rounded-2xl p-6 md:p-8 border-l-4 border-orange-500 shadow-xl stagger-item card-hover">
+              <div class="flex items-start gap-4 md:gap-6">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-chart-line text-2xl md:text-3xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-xl md:text-2xl font-bold text-gray-800 mb-3">Mendukung Pengambilan Keputusan</h4>
+                  <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                    Membantu pemerintah daerah, peneliti, akademisi, dan pemangku kepentingan lainnya dalam melakukan analisis wilayah dan pengambilan keputusan berbasis data spasial yang akurat. Data geografis yang tersaji dapat menjadi dasar perencanaan pembangunan yang lebih baik.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tujuan 5 -->
+            <div class="objective-card glass-effect rounded-2xl p-6 md:p-8 border-l-4 border-pink-500 shadow-xl stagger-item card-hover">
+              <div class="flex items-start gap-4 md:gap-6">
+                <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-mobile-alt text-2xl md:text-3xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-xl md:text-2xl font-bold text-gray-800 mb-3">Aksesibilitas Digital yang Luas</h4>
+                  <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                    Menyediakan platform responsive yang mudah diakses dari berbagai perangkat (desktop, tablet, smartphone), sehingga informasi geografis dapat dijangkau oleh semua kalangan masyarakat kapan saja dan dimana saja tanpa batasan teknis.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fitur Unggulan -->
+        <div class="mb-16 stagger-item">
+          <div class="glass-effect rounded-3xl p-8 md:p-10 shadow-2xl card-hover">
+            <div class="text-center mb-10">
+              <div class="inline-block mb-4">
+                <span class="text-6xl animate-float">✨</span>
+              </div>
+              <h3 class="text-3xl md:text-4xl font-bold gradient-text mb-3">Fitur Unggulan</h3>
+              <div class="section-divider"></div>
+              <p class="text-lg md:text-xl text-gray-700">Teknologi dan fitur yang mendukung</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl hover-lift">
+                <div class="text-5xl mb-4">🗺️</div>
+                <h4 class="font-bold text-lg text-gray-800 mb-2">Peta Interaktif</h4>
+                <p class="text-sm text-gray-600">Zoom, pan, dan klik untuk informasi detail</p>
+              </div>
+              <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl hover-lift">
+                <div class="text-5xl mb-4">📊</div>
+                <h4 class="font-bold text-lg text-gray-800 mb-2">Data Real-time</h4>
+                <p class="text-sm text-gray-600">Informasi yang selalu up-to-date</p>
+              </div>
+              <div class="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl hover-lift">
+                <div class="text-5xl mb-4">📱</div>
+                <h4 class="font-bold text-lg text-gray-800 mb-2">Responsive Design</h4>
+                <p class="text-sm text-gray-600">Optimal di semua perangkat</p>
+              </div>
+              <div class="text-center p-6 bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl hover-lift">
+                <div class="text-5xl mb-4">🔍</div>
+                <h4 class="font-bold text-lg text-gray-800 mb-2">Pencarian Cepat</h4>
+                <p class="text-sm text-gray-600">Temukan lokasi dengan mudah</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="stagger-item">
+          <div class="glass-effect rounded-3xl p-8 md:p-10 shadow-2xl text-center max-w-3xl mx-auto card-hover">
+            <div class="mb-6">
+              <span class="text-6xl animate-float">📞</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold gradient-text mb-4">Hubungi Kami</h3>
+            <div class="section-divider"></div>
+            <p class="text-base md:text-lg text-gray-700 mb-8">Ada pertanyaan atau saran? Jangan ragu untuk menghubungi kami!</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 text-left">
+              <div class="flex items-center gap-4 p-5 bg-indigo-50 rounded-xl hover-lift">
+                <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-envelope text-white text-xl"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-gray-500 mb-1">Email Kantor</p>
+                  <p class="text-gray-800 font-semibold text-sm md:text-base">info@purwokertobarat.go.id</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-5 bg-purple-50 rounded-xl hover-lift">
+                <div class="w-14 h-14 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-phone text-white text-xl"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-gray-500 mb-1">Telepon</p>
+                  <p class="text-gray-800 font-semibold text-sm md:text-base">(0281) 123-4567</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scroll to Top Button - dari Beranda -->
+  <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up text-xl"></i>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const container = document.getElementById('dropdown-container');
+      const dropdown = document.getElementById('dropdown');
+      if (!container.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // Scroll to top function - dari Beranda
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Smooth scroll reveal animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.stagger-item').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Scroll to top button visibility - dari Beranda
+    document.addEventListener('DOMContentLoaded', () => {
+      const scrollBtn = document.getElementById('scrollToTop');
+      if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.pageYOffset > 300) {
+            scrollBtn.classList.add('show');
+          } else {
+            scrollBtn.classList.remove('show');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+var json_KantorPemerintahan_5 = {"type":"FeatureCollection","name":"KantorPemerintahan_5","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Kantor Kelurahan Karanglewas Lor"},"geometry":{"type":"Point","coordinates":[109.20110196513896,-7.421502222948455]}}]}

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Desa Kober - Peta Interaktif Purwokerto Barat</title>
+    
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="./resources/ol.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
+    <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
+    <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+    <link rel="stylesheet" href="./resources/qgis2web.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header Style */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-down {
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            padding: 16px 24px;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-icon {
+            font-size: 28px;
+            color: #2563eb;
+        }
+
+        .nav-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            margin-top: 8px;
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 14px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .dropdown-item.active {
+            background: #eff6ff;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Map Container */
+        #map {
+            position: fixed;
+            top: 76px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        /* OpenLayers Controls Layout */
+        .ol-control {
+            background-color: rgba(255,255,255,0.4) !important;
+            padding: 2px !important;
+        }
+
+        /* Zoom Control */
+        .ol-zoom {
+            top: 90px !important;
+            left: 10px !important;
+            border: none !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+            border-radius: 10px !important;
+            overflow: hidden !important;
+        }
+
+        .ol-zoom button {
+            width: 44px !important;
+            height: 44px !important;
+            line-height: 44px !important;
+            font-size: 20px !important;
+            color: #444 !important;
+            background: white !important;
+            border: none !important;
+            transition: all 0.2s !important;
+        }
+
+        .ol-zoom button:hover {
+            background: #f8f9fa !important;
+            color: #2563eb !important;
+        }
+
+        /* Layer Switcher */
+        .layer-switcher {
+            top: 190px !important;
+            left: 10px !important;
+            border: none !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+            border-radius: 10px !important;
+        }
+
+        .layer-switcher button {
+            width: 44px !important;
+            height: 44px !important;
+            background: white !important;
+            border-radius: 10px !important;
+            border: none !important;
+        }
+
+        .layer-switcher button:hover {
+            background: #f8f9fa !important;
+        }
+
+        /* Search Control */
+        .search-layer {
+            top: 90px !important;
+            right: 10px !important;
+            left: auto !important;
+            width: 300px !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+        }
+
+        .search-layer input {
+            border-radius: 10px !important;
+            padding: 10px 15px !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: none !important;
+            height: 44px !important;
+            background: white !important;
+        }
+
+        .search-layer input:focus {
+            outline: none !important;
+            border-color: #2563eb !important;
+        }
+
+        /* Popup Style */
+        .ol-popup {
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #cccccc;
+            bottom: 12px;
+            left: -50px;
+            min-width: 280px;
+        }
+
+        .ol-popup:after, .ol-popup:before {
+            top: 100%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .ol-popup:after {
+            border-top-color: white;
+            border-width: 10px;
+            left: 48px;
+            margin-left: -10px;
+        }
+
+        .ol-popup:before {
+            border-top-color: #cccccc;
+            border-width: 11px;
+            left: 48px;
+            margin-left: -11px;
+        }
+
+        .ol-popup-closer {
+            text-decoration: none;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 20px;
+            color: #999;
+        }
+
+        .ol-popup-closer:hover {
+            color: #333;
+        }
+
+        .ol-popup-closer:after {
+            content: "✖";
+        }
+
+        #popup-content {
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        #popup-content table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        #popup-content th {
+            color: #2563eb;
+            font-weight: 600;
+            padding: 8px;
+            text-align: left;
+            background: #f8f9fa;
+            font-size: 13px;
+        }
+
+        #popup-content td {
+            padding: 8px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #333;
+        }
+
+        #popup-content tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Mouse Position Display */
+        .mouse-position-wrapper {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            font-weight: 500;
+            color: #444;
+        }
+
+        /* Scale Control */
+        .ol-scale-line {
+            bottom: 10px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            padding: 4px 8px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+        }
+
+        /* Loading */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .loading-overlay.hidden {
+            display: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 18px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .loading-subtext {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-title {
+                font-size: 18px;
+            }
+
+            .nav-buttons {
+                width: 100%;
+            }
+
+            .btn {
+                flex: 1;
+                justify-content: center;
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+
+            #map {
+                top: 140px;
+            }
+
+            .ol-zoom {
+                top: 150px !important;
+            }
+
+            .layer-switcher {
+                top: 250px !important;
+            }
+
+            .search-layer {
+                top: 150px !important;
+                width: calc(100% - 20px) !important;
+                right: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="slide-down glass-effect">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-map-marked-alt nav-icon"></i>
+                    <h1 class="nav-title gradient-text">Peta Desa Kober</h1>
+                </div>
+                <div class="nav-buttons">
+                    <a href="../index.html" class="btn btn-primary">
+                        <i class="fas fa-home"></i>Beranda
+                    </a>
+                    <a href="../kecamatan/kecamatan.html" class="btn btn-primary">
+                        <i class="fas fa-map"></i>Peta Kecamatan
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-gradient" onclick="toggleDropdown()">
+                            <i class="fas fa-layer-group"></i>Peta Desa ▾
+                        </button>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <a href="../kober/kober.html" class="dropdown-item active">Kober</a>
+                            <a href="../kedungwuluh/kedungwuluh.html" class="dropdown-item">Kedungwuluh</a>
+                            <a href="../pasirmuncang/pasirmuncang.html" class="dropdown-item">Pasir Muncang</a>
+                            <a href="../rejasari/rejasari.html" class="dropdown-item">Rejasari</a>
+                            <a href="../bantarsoka/bantarsoka.html" class="dropdown-item">Bantarsoka</a>
+                            <a href="../pasirkidul/pasirkidul.html" class="dropdown-item">Pasir Kidul</a>
+                            <a href="../karanglewas/karanglewas.html" class="dropdown-item">Karanglewas Lor</a>
+                        </div>
+                    </div>
+                    <a href="../tentang.html" class="btn btn-primary">
+                        <i class="fas fa-info-circle"></i>Tentang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Map Container -->
+    <div id="map">
+        <div id="popup" class="ol-popup">
+            <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+            <div id="popup-content"></div>
+        </div>
+        
+        <div class="mouse-position-wrapper">
+            <span id="coord-display">Lat: -7.42846 | Lng: 109.2205</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">Memuat peta Kober...</div>
+            <div class="loading-subtext">Menginisialisasi peta interaktif</div>
+        </div>
+    </div>
+
+    <!-- OpenLayers JS -->
+    <script src="resources/qgis2web_expressions.js"></script>
+    <script src="resources/proj4.js"></script>
+    <script>proj4.defs('EPSG:3857','+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs');</script>
+    <script src="./resources/functions.js"></script>
+    <script src="./resources/ol.js"></script>
+    <script src="resources/horsey.min.js"></script>
+    <script src="resources/ol-search-layer.js"></script>
+    <script src="./resources/ol-layerswitcher.js"></script>
+    <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+    
+    <!-- Load GeoJSON Layers -->
+    <script src="layers/Kober_1.js"></script>
+    <script src="layers/bangunan_2.js"></script>
+    <script src="layers/Jalan_3.js"></script>
+    <script src="layers/RelKeretaApi_4.js"></script>
+    <script src="layers/Sungai_5.js"></script>
+    <script src="layers/Pendidikan_6.js"></script>
+    <script src="layers/Lapangan_7.js"></script>
+    <script src="layers/FasilitasKesehatan_8.js"></script>
+    <script src="layers/KantorPemerintahan_9.js"></script>
+    
+    <!-- Load Styles -->
+    <script src="styles/Kober_1_style.js"></script>
+    <script src="styles/bangunan_2_style.js"></script>
+    <script src="styles/Jalan_3_style.js"></script>
+    <script src="styles/RelKeretaApi_4_style.js"></script>
+    <script src="styles/Sungai_5_style.js"></script>
+    <script src="styles/Pendidikan_6_style.js"></script>
+    <script src="styles/Lapangan_7_style.js"></script>
+    <script src="styles/FasilitasKesehatan_8_style.js"></script>
+    <script src="styles/KantorPemerintahan_9_style.js"></script>
+    
+    <script src="./layers/layers.js" type="text/javascript"></script> 
+    <script src="./resources/Autolinker.min.js"></script>
+    <script src="./resources/qgis2web.js"></script>
+
+    <script>
+        // Dropdown Toggle
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            const menu = document.getElementById('dropdownMenu');
+            
+            if (!dropdown.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Update Mouse Position Display
+        if (typeof map !== 'undefined') {
+            map.on('pointermove', function(evt) {
+                var coords = ol.proj.toLonLat(evt.coordinate);
+                var lat = coords[1].toFixed(5);
+                var lon = coords[0].toFixed(5);
+                document.getElementById('coord-display').innerHTML = "Lat: " + lat + " | Lng: " + lon;
+            });
+        }
+
+        // Hide loading overlay
+        setTimeout(function() {
+            const loadingEl = document.getElementById('loadingOverlay');
+            if (loadingEl) {
+                loadingEl.style.opacity = '0';
+                loadingEl.style.transition = 'opacity 0.3s ease';
+                setTimeout(function() {
+                    loadingEl.classList.add('hidden');
+                }, 300);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

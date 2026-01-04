@@ -1,0 +1,1 @@
+var json_Lapangan_9 = {"type":"FeatureCollection","name":"Lapangan_9","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Stadion Mini Karanglewas"},"geometry":{"type":"Point","coordinates":[109.201719364255439,-7.421929068038907]}}]}
