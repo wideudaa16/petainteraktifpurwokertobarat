@@ -481,36 +481,74 @@
 </head>
 <body class="h-full">
   <div class="w-full h-full" id="app-wrapper">
-    <!-- Navigation - Updated to match Tentang page -->
+    <!-- Navigation - Improved Responsive -->
     <nav class="slide-down glass-effect shadow-lg sticky top-0 z-50" id="navbar">
-      <div class="px-6 py-4">
-        <div class="flex items-center justify-between flex-wrap gap-4">
-          <div class="flex items-center gap-3">
-            <i class="fas fa-map-marked-alt text-3xl text-blue-600"></i>
-            <h1 class="text-2xl font-bold gradient-text">Peta Interaktif Purwokerto Barat</h1>
+      <div class="px-4 sm:px-6 py-3 sm:py-4">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Logo & Title -->
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-shrink">
+            <i class="fas fa-map-marked-alt text-2xl sm:text-3xl text-blue-600 flex-shrink-0"></i>
+            <h1 class="text-base sm:text-xl md:text-2xl font-bold gradient-text truncate">Peta Interaktif Purwokerto Barat</h1>
           </div>
-          <div class="flex gap-3 flex-wrap">
-            <a href="index.html" class="px-5 py-2.5 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg">
+          
+          <!-- Navigation Buttons -->
+          <div class="flex gap-2 flex-shrink-0">
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden px-3 py-2 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all">
+              <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-2 lg:gap-3">
+              <a href="index.html" class="px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg text-sm lg:text-base whitespace-nowrap">
+                <i class="fas fa-home mr-1 lg:mr-2"></i><span class="hidden lg:inline">Beranda</span><span class="lg:hidden">Home</span>
+              </a>
+              <a href="kecamatan/kecamatan.html" class="px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg text-sm lg:text-base whitespace-nowrap">
+                <i class="fas fa-map mr-1 lg:mr-2"></i><span class="hidden lg:inline">Peta Kecamatan</span><span class="lg:hidden">Kec</span>
+              </a>
+              <div class="relative" id="dropdown-container">
+                <button onclick="toggleDropdown()" class="px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all text-sm lg:text-base whitespace-nowrap">
+                  <i class="fas fa-layer-group mr-1 lg:mr-2"></i><span class="hidden lg:inline">Peta Desa</span><span class="lg:hidden">Desa</span> ▾
+                </button>
+                <div id="dropdown" class="hidden absolute right-0 mt-2 w-56 glass-effect rounded-xl shadow-2xl overflow-hidden z-10">
+                  <a href="kober/kober.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Kober</a>
+                  <a href="kedungwuluh/kedungwuluh.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Kedungwuluh</a>
+                  <a href="pasirmuncang/pasirmuncang.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Pasir Muncang</a>
+                  <a href="rejasari/rejasari.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Rejasari</a>
+                  <a href="bantarsoka/bantarsoka.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Bantarsoka</a>
+                  <a href="pasirkidul/pasirkidul.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Pasir Kidul</a>
+                  <a href="karanglewas/karanglewas.html" class="block px-4 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white text-sm">Karanglewas Lor</a>
+                </div>
+              </div>
+              <a href="tentang.html" class="px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg text-sm lg:text-base whitespace-nowrap">
+                <i class="fas fa-info-circle mr-1 lg:mr-2"></i><span class="hidden lg:inline">Tentang</span><span class="lg:hidden">Info</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-gray-200">
+          <div class="flex flex-col gap-2">
+            <a href="index.html" class="px-4 py-2.5 rounded-lg font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg text-sm">
               <i class="fas fa-home mr-2"></i>Beranda
             </a>
-            <a href="kecamatan/kecamatan.html" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+            <a href="kecamatan/kecamatan.html" class="px-4 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all text-sm">
               <i class="fas fa-map mr-2"></i>Peta Kecamatan
             </a>
-            <div class="relative" id="dropdown-container">
-              <button onclick="toggleDropdown()" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all">
-                <i class="fas fa-layer-group mr-2"></i>Peta Desa ▾
-              </button>
-              <div id="dropdown" class="hidden absolute right-0 mt-2 w-64 glass-effect rounded-xl shadow-2xl overflow-hidden z-10">
-                <a href="kober/kober.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kober</a>
-                <a href="kedungwuluh/kedungwuluh.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Kedungwuluh</a>
-                <a href="pasirmuncang/pasirmuncang.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Muncang</a>
-                <a href="rejasari/rejasari.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Rejasari</a>
-                <a href="bantarsoka/bantarsoka.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Bantarsoka</a>
-                <a href="pasirkidul/pasirkidul.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Pasir Kidul</a>
-                <a href="karanglewas/karanglewas.html" class="block px-5 py-3 font-medium transition-all hover:bg-blue-500 hover:text-white">Karanglewas Lor</a>
-              </div>
+            <button onclick="toggleMobileDropdown()" class="px-4 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all text-left text-sm">
+              <i class="fas fa-layer-group mr-2"></i>Peta Desa <span class="float-right">▾</span>
+            </button>
+            <div id="mobile-dropdown" class="hidden pl-4 flex flex-col gap-2">
+              <a href="kober/kober.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Kober</a>
+              <a href="kedungwuluh/kedungwuluh.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Kedungwuluh</a>
+              <a href="pasirmuncang/pasirmuncang.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Pasir Muncang</a>
+              <a href="rejasari/rejasari.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Rejasari</a>
+              <a href="bantarsoka/bantarsoka.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Bantarsoka</a>
+              <a href="pasirkidul/pasirkidul.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Pasir Kidul</a>
+              <a href="karanglewas/karanglewas.html" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition-all text-sm">Karanglewas Lor</a>
             </div>
-            <a href="tentang.html" class="px-5 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all hover:shadow-lg">
+            <a href="tentang.html" class="px-4 py-2.5 rounded-lg font-semibold bg-blue-500 text-white hover:bg-blue-600 transition-all text-sm">
               <i class="fas fa-info-circle mr-2"></i>Tentang
             </a>
           </div>
@@ -519,11 +557,11 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="px-6 py-8" id="main-content">
+    <main class="px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8" id="main-content">
       <div class="max-w-7xl mx-auto">
         
         <!-- Hero Section with Enhanced Design -->
-        <div class="hero-gradient rounded-3xl p-8 md:p-12 mb-12 text-white shadow-2xl relative">
+        <div class="hero-gradient rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12 mb-6 sm:mb-8 md:mb-12 text-white shadow-2xl relative">
           <!-- Particles Background -->
           <div class="particles">
             <div class="particle"></div>
@@ -542,30 +580,30 @@
           <div class="sparkle"></div>
           <div class="sparkle"></div>
           
-          <div class="flex items-center justify-between flex-wrap gap-8 relative z-10">
-            <div class="flex-1 min-w-[280px]">
-              <div class="badge bg-white/20 backdrop-blur-sm text-white mb-4 bounce-in">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 md:gap-8 relative z-10">
+            <div class="flex-1 w-full text-center md:text-left">
+              <div class="badge bg-white/20 backdrop-blur-sm text-white mb-3 sm:mb-4 bounce-in inline-block">
                 Portal Resmi Kecamatan
               </div>
-              <h2 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+              <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 leading-tight">
                 Selamat Datang <span class="wave-hand">👋</span>
                 <br/>di Kecamatan Purwokerto Barat
               </h2>
-              <p class="text-lg md:text-xl opacity-95 mb-6 leading-relaxed slide-in-left">
+              <p class="text-base sm:text-lg md:text-xl opacity-95 mb-4 sm:mb-6 leading-relaxed slide-in-left">
                 Portal Informasi & Peta Interaktif Wilayah Kabupaten Banyumas
               </p>
-              <div class="flex flex-wrap gap-3">
-                <a href="kecamatan/kecamatan.html" class="inline-block bg-white text-purple-600 px-6 md:px-8 py-3 rounded-xl font-bold hover:bg-opacity-95 transition-all hover:scale-105 btn-hover shadow-xl">
+              <div class="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center md:justify-start">
+                <a href="kecamatan/kecamatan.html" class="inline-block bg-white text-purple-600 px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 rounded-xl font-bold hover:bg-opacity-95 transition-all hover:scale-105 btn-hover shadow-xl text-sm sm:text-base">
                   🗺️ Lihat Peta Kecamatan
                 </a>
-                <a href="tentang.html" class="inline-block bg-white/20 backdrop-blur-sm text-white px-6 md:px-8 py-3 rounded-xl font-bold hover:bg-white/30 transition-all hover:scale-105 btn-hover border-2 border-white/50">
+                <a href="tentang.html" class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 rounded-xl font-bold hover:bg-white/30 transition-all hover:scale-105 btn-hover border-2 border-white/50 text-sm sm:text-base">
                   📊 Info Lengkap
                 </a>
               </div>
             </div>
-            <div class="slide-in-right">
+            <div class="slide-in-right mt-4 md:mt-0">
               <div class="hero-logo-container pulse-slow">
-                <img src="image/logo-banyumas.png" alt="Logo Kabupaten Banyumas" style="width: 100%; height: 100%; object-fit: contain;">
+                <img src="image/logo-banyumas.png" alt="Logo Kabupaten Banyumas" onerror="this.src='https://via.placeholder.com/200/667eea/ffffff?text=Logo+Banyumas'" style="width: 100%; height: 100%; object-fit: contain;">
               </div>
             </div>
           </div>
@@ -603,11 +641,11 @@
         </div>
 
         <!-- Featured Image Section -->
-        <div class="mb-12 fade-in-up">
-          <div class="text-center mb-8">
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">🏙️ Kecamatan Purwokerto Barat</h3>
+        <div class="mb-6 sm:mb-8 md:mb-12 fade-in-up">
+          <div class="text-center mb-4 sm:mb-6 md:mb-8">
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">🏙️ Kecamatan Purwokerto Barat</h3>
             <div class="section-divider"></div>
-            <p class="text-gray-600 max-w-2xl mx-auto">Wilayah strategis dengan pembangunan infrastruktur modern dan masyarakat yang dinamis</p>
+            <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto px-4">Wilayah strategis dengan pembangunan infrastruktur modern dan masyarakat yang dinamis</p>
           </div>
           
           <div class="grid md:grid-cols-3 gap-6">
@@ -624,120 +662,125 @@
         </div>
 
         <!-- News Section -->
-        <div class="mb-12">
-          <div class="text-center mb-8 fade-in-scale">
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">📰 Berita Terkini</h3>
+        <div class="mb-6 sm:mb-8 md:mb-12">
+          <div class="text-center mb-4 sm:mb-6 md:mb-8 fade-in-scale">
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">📰 Berita Terkini</h3>
             <div class="section-divider"></div>
-            <p class="text-gray-600">Update informasi dan kegiatan terbaru di Kecamatan Purwokerto Barat</p>
+            <p class="text-sm sm:text-base text-gray-600 px-4">Update informasi dan kegiatan terbaru di Kecamatan Purwokerto Barat</p>
           </div>
           
-          <div class="grid md:grid-cols-2 gap-6 md:gap-8">
-            <!-- News Cards (keeping all original content) -->
-            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news1')">
-              <div class="image-zoom relative h-56 bg-gray-200">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+            
+            <!-- News Card 1 -->
+            <div class="news-card card-hover bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news1')">
+              <div class="image-zoom relative h-48 sm:h-52 md:h-56 bg-gray-200">
                 <img src="image/Museum-BRI.webp" alt="Revitalisasi Museum BRI" class="feature-img">
-                <div class="absolute top-4 right-4 badge bg-blue-600 text-white shadow-lg">TERBARU</div>
+                <div class="absolute top-3 sm:top-4 right-3 sm:right-4 badge bg-blue-600 text-white shadow-lg text-xs">TERBARU</div>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-3 mb-4">
+              <div class="p-4 sm:p-5 md:p-6">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <span class="badge bg-blue-100 text-blue-800">Kedungwuluh</span>
                   <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 2 hari lalu</span>
                 </div>
-                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors">Revitalisasi Museum Bank BRI sebagai Ikon Wisata Sejarah</h4>
-                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Pemerintah setempat bersama pihak terkait mulai menjalankan rencana renovasi besar untuk Museum Bank Rakyat Indonesia (BRI). Langkah revitalisasi ini bertujuan untuk mempermodern fasilitas museum tanpa menghilangkan nilai historis dari bangunan aslinya.</p>
-                <button class="font-bold flex items-center gap-2 text-blue-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+                <h4 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3 text-gray-800 group-hover:text-blue-600 transition-colors">Revitalisasi Museum Bank BRI sebagai Ikon Wisata Sejarah</h4>
+                <p class="mb-3 sm:mb-4 text-sm sm:text-base text-gray-600 leading-relaxed line-clamp-3">Pemerintah setempat bersama pihak terkait mulai menjalankan rencana renovasi besar untuk Museum Bank Rakyat Indonesia (BRI). Langkah revitalisasi ini bertujuan untuk mempermodern fasilitas museum tanpa menghilangkan nilai historis dari bangunan aslinya.</p>
+                <button class="font-bold flex items-center gap-2 text-blue-600 hover:gap-3 transition-all text-sm sm:text-base">Baca Selengkapnya <span>→</span></button>
               </div>
             </div>
             
-            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news2')">
-              <div class="image-zoom relative h-56 bg-gray-200">
+            <!-- News Card 2-->
+            <div class="news-card card-hover bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news2')">
+              <div class="image-zoom relative h-48 sm:h-52 md:h-56 bg-gray-200">
                 <img src="image/sandal-bandol.jpg" alt="Sentra Kerajinan" class="feature-img">
-                <div class="absolute top-4 right-4 badge bg-purple-600 text-white shadow-lg">POPULER</div>
+                <div class="absolute top-3 sm:top-4 right-3 sm:right-4 badge bg-purple-600 text-white shadow-lg text-xs">POPULER</div>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-3 mb-4">
+              <div class="p-4 sm:p-5 md:p-6">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <span class="badge bg-purple-100 text-purple-800">Pasir Kidul</span>
                   <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 3 hari lalu</span>
                 </div>
-                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-purple-600 transition-colors">Sentra Kerajinan Sandal Bandol Pasir Kidul Tembus Pasar Digital</h4>
-                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Kerajinan Sandal Bandol (Ban Bodol), yang menjadi produk unggulan khas Pasir Kidul, kini mulai merambah ekosistem digital. Para pengrajin lokal terus berinovasi memanfaatkan limbah ban bekas menjadi alas kaki berkualitas tinggi yang diminati pasar luas.</p>
-                <button class="font-bold flex items-center gap-2 text-purple-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+                <h4 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3 text-gray-800 group-hover:text-purple-600 transition-colors">Sentra Kerajinan Sandal Bandol Pasir Kidul Tembus Pasar Digital</h4>
+                <p class="mb-3 sm:mb-4 text-sm sm:text-base text-gray-600 leading-relaxed line-clamp-3">Kerajinan Sandal Bandol (Ban Bodol), yang menjadi produk unggulan khas Pasir Kidul, kini mulai merambah ekosistem digital. Para pengrajin lokal terus berinovasi memanfaatkan limbah ban bekas menjadi alas kaki berkualitas tinggi yang diminati pasar luas.</p>
+                <button class="font-bold flex items-center gap-2 text-purple-600 hover:gap-3 transition-all text-sm sm:text-base">Baca Selengkapnya <span>→</span></button>
               </div>
             </div>
             
-            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news3')">
-              <div class="image-zoom relative h-56 bg-gray-200">
+            <!-- News Card 3 -->
+            <div class="news-card card-hover bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news3')">
+              <div class="image-zoom relative h-48 sm:h-52 md:h-56 bg-gray-200">
                 <img src="image/museum-jensud.jpeg" alt="Edukasi" class="feature-img">
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-3 mb-4">
+              <div class="p-4 sm:p-5 md:p-6">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <span class="badge bg-green-100 text-green-800">Karanglewas</span>
                   <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 5 hari lalu</span>
                 </div>
-                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-green-600 transition-colors">Peningkatan Kunjungan Edukasi di Museum Jenderal Soedirman</h4>
-                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Museum Panglima Besar TNI Jenderal Soedirman yang terletak di Karanglewas terus menjadi destinasi utama wisata sejarah bagi masyarakat dan pelajar. Sebagai monumen peringatan jasa pahlawan nasional, museum ini menawarkan pengalaman edukasi yang mendalam mengenai perjuangan kemerdekaan Indonesia.</p>
-                <button class="font-bold flex items-center gap-2 text-green-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+                <h4 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3 text-gray-800 group-hover:text-green-600 transition-colors">Peningkatan Kunjungan Edukasi di Museum Jenderal Soedirman</h4>
+                <p class="mb-3 sm:mb-4 text-sm sm:text-base text-gray-600 leading-relaxed line-clamp-3">Museum Panglima Besar TNI Jenderal Soedirman yang terletak di Karanglewas terus menjadi destinasi utama wisata sejarah bagi masyarakat dan pelajar. Sebagai monumen peringatan jasa pahlawan nasional, museum ini menawarkan pengalaman edukasi yang mendalam mengenai perjuangan kemerdekaan Indonesia.</p>
+                <button class="font-bold flex items-center gap-2 text-green-600 hover:gap-3 transition-all text-sm sm:text-base">Baca Selengkapnya <span>→</span></button>
               </div>
             </div>
             
-            <div class="news-card card-hover bg-white rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news4')">
-              <div class="image-zoom relative h-56 bg-gray-200">
+            <!-- News Card 4 -->
+            <div class="news-card card-hover bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer group" onclick="openNewsModal('news4')">
+              <div class="image-zoom relative h-48 sm:h-52 md:h-56 bg-gray-200">
                 <img src="image/taman-rasam.jpg" alt="Edukasi dan Rekreasi" class="feature-img">
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-3 mb-4">
+              <div class="p-4 sm:p-5 md:p-6">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <span class="badge bg-orange-100 text-orange-800">Kober</span>
                   <span class="text-sm text-gray-500 flex items-center gap-1"><span>🕒</span> 1 minggu lalu</span>
                 </div>
-                <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 group-hover:text-orange-600 transition-colors">Edukasi dan Rekreasi Unik di Taman Rasam Kober</h4>
-                <p class="mb-4 text-gray-600 leading-relaxed line-clamp-3">Taman Rasam kini menjadi salah satu destinasi favorit masyarakat Kober untuk mengisi waktu luang bersama keluarga. Menawarkan konsep ruang terbuka hijau yang edukatif, taman ini menyuguhkan pemandangan unik karena letaknya yang bersinggungan langsung dengan jalur rel kereta api.</p>
-                <button class="font-bold flex items-center gap-2 text-orange-600 hover:gap-3 transition-all">Baca Selengkapnya <span>→</span></button>
+                <h4 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3 text-gray-800 group-hover:text-orange-600 transition-colors">Edukasi dan Rekreasi Unik di Taman Rasam Kober</h4>
+                <p class="mb-3 sm:mb-4 text-sm sm:text-base text-gray-600 leading-relaxed line-clamp-3">Taman Rasam kini menjadi salah satu destinasi favorit masyarakat Kober untuk mengisi waktu luang bersama keluarga. Menawarkan konsep ruang terbuka hijau yang edukatif, taman ini menyuguhkan pemandangan unik karena letaknya yang bersinggungan langsung dengan jalur rel kereta api.</p>
+                <button class="font-bold flex items-center gap-2 text-orange-600 hover:gap-3 transition-all text-sm sm:text-base">Baca Selengkapnya <span>→</span></button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Gallery Section -->
-        <div class="mb-12">
-          <div class="text-center mb-8 fade-in-scale">
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">📸 Galeri Kegiatan</h3>
+        <div class="mb-6 sm:mb-8 md:mb-12">
+          <div class="text-center mb-4 sm:mb-6 md:mb-8 fade-in-scale">
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">📸 Galeri Kegiatan</h3>
             <div class="section-divider"></div>
-            <p class="text-gray-600">Dokumentasi kegiatan dan momen penting di Kecamatan Purwokerto Barat</p>
+            <p class="text-sm sm:text-base text-gray-600 px-4">Dokumentasi kegiatan dan momen penting di Kecamatan Purwokerto Barat</p>
           </div>
           
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(1)">
-              <div class="image-zoom h-72 bg-gray-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+            <div class="gallery-item card-hover rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(1)">
+              <div class="image-zoom h-56 sm:h-64 md:h-72 bg-gray-200">
                 <img src="image/rapat-musrenbang.jpg" alt="rapat-musrenbang" class="feature-img">
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
-                <div class="text-center">
-                  <p class="text-white font-bold text-lg mb-2">Rapat Musrenbang</p>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 sm:pb-6">
+                <div class="text-center px-4">
+                  <p class="text-white font-bold text-base sm:text-lg mb-1 sm:mb-2">Rapat Musrenbang</p>
                   <span class="text-white text-sm">🔍 Lihat Detail</span>
                 </div>
               </div>
             </div>
             
-            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(2)">
-              <div class="image-zoom h-72 bg-gray-200">
+            <div class="gallery-item card-hover rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(2)">
+              <div class="image-zoom h-56 sm:h-64 md:h-72 bg-gray-200">
                 <img src="image/kirab-pusaka.jpg" alt="Festival HUT RI" class="feature-img">
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
-                <div class="text-center">
-                  <p class="text-white font-bold text-lg mb-2">Festival HUT Banyumas</p>
-                  <span class="text-white text-sm">🔍 Lihat Detail</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 sm:pb-6">
+                <div class="text-center px-4">
+                  <p class="text-white font-bold text-base sm:text-lg mb-1 sm:mb-2">Festival HUT Banyumas</p>
+                  <span class="text-white text-xs sm:text-sm">🔍 Lihat Detail</span>
                 </div>
               </div>
             </div>
             
-            <div class="gallery-item card-hover rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group" onclick="openGalleryModal(3)">
-              <div class="image-zoom h-72 bg-gray-200">
+            <div class="gallery-item card-hover rounded-xl sm:rounded-2xl overflow-hidden shadow-xl cursor-pointer relative group sm:col-span-2 md:col-span-1" onclick="openGalleryModal(3)">
+              <div class="image-zoom h-56 sm:h-64 md:h-72 bg-gray-200">
                 <img src="image/workshop.jpg" alt="workshop" class="feature-img">
               </div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
-                <div class="text-center">
-                  <p class="text-white font-bold text-lg mb-2">workshop</p>
-                  <span class="text-white text-sm">🔍 Lihat Detail</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 sm:pb-6">
+                <div class="text-center px-4">
+                  <p class="text-white font-bold text-base sm:text-lg mb-1 sm:mb-2">Workshop</p>
+                  <span class="text-white text-xs sm:text-sm">🔍 Lihat Detail</span>
                 </div>
               </div>
             </div>
@@ -745,48 +788,48 @@
         </div>
 
         <!-- Vision & Mission Section -->
-        <div id="tentang" class="glass-effect rounded-3xl p-8 md:p-10 shadow-xl mb-12 fade-in-up">
-          <div class="text-center mb-8">
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">🎯 Visi & Misi</h3>
+        <div id="tentang" class="glass-effect rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 shadow-xl mb-6 sm:mb-8 md:mb-12 fade-in-up">
+          <div class="text-center mb-4 sm:mb-6 md:mb-8">
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3">🎯 Visi & Misi</h3>
             <div class="section-divider"></div>
-            <p class="text-gray-600">Komitmen Kecamatan Purwokerto Barat untuk masa depan yang lebih baik</p>
+            <p class="text-sm sm:text-base text-gray-600 px-4">Komitmen Kecamatan Purwokerto Barat untuk masa depan yang lebih baik</p>
           </div>
           
-          <div class="grid md:grid-cols-2 gap-8">
-            <div class="p-6 md:p-8 rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%); border: 2px solid rgba(102, 126, 234, 0.2);">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-2xl">✨</div>
-                <h4 class="text-2xl font-bold text-gray-800">Visi</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+            <div class="p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%); border: 2px solid rgba(102, 126, 234, 0.2);">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">✨</div>
+                <h4 class="text-xl sm:text-2xl font-bold text-gray-800">Visi</h4>
               </div>
-              <p class="text-base md:text-lg text-gray-700 leading-relaxed italic font-medium">
+              <p class="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed italic font-medium">
                 "Terwujudnya Pelayanan Prima Menuju Kepuasan Masyarakat"
               </p>
             </div>
             
-            <div class="p-6 md:p-8 rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%); border: 2px solid rgba(240, 147, 251, 0.2);">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-2xl">🎯</div>
-                <h4 class="text-2xl font-bold text-gray-800">Misi</h4>
+            <div class="p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl card-hover" style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%); border: 2px solid rgba(240, 147, 251, 0.2);">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">🎯</div>
+                <h4 class="text-xl sm:text-2xl font-bold text-gray-800">Misi</h4>
               </div>
-              <ul class="space-y-3 text-gray-700">
-                <li class="flex items-start gap-3">
-                  <span class="text-2xl flex-shrink-0">✓</span> 
+              <ul class="space-y-2 sm:space-y-3 text-gray-700 text-sm sm:text-base">
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span class="text-lg sm:text-2xl flex-shrink-0">✓</span> 
                   <span>Melayani dengan "CERIA": Cermat, Efisien, Ramah, Informatif, dan Amanah</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-2xl flex-shrink-0">✓</span> 
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span class="text-lg sm:text-2xl flex-shrink-0">✓</span> 
                   <span>Bersama masyarakat memperkuat kelembagaan desa untuk pelayanan optimal</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-2xl flex-shrink-0">✓</span> 
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span class="text-lg sm:text-2xl flex-shrink-0">✓</span> 
                   <span>Penyelenggaraan pemerintahan dan pembangunan yang partisipatif</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-2xl flex-shrink-0">✓</span> 
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span class="text-lg sm:text-2xl flex-shrink-0">✓</span> 
                   <span>Memberdayakan masyarakat untuk meningkatkan kesejahteraan</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-2xl flex-shrink-0">✓</span> 
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span class="text-lg sm:text-2xl flex-shrink-0">✓</span> 
                   <span>Mewujudkan pemerintahan desa yang tertib dan berwibawa</span>
                 </li>
               </ul>
@@ -795,30 +838,30 @@
         </div>
 
         <!-- Quick Links Section -->
-        <div class="grid md:grid-cols-3 gap-6 mb-12">
-          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer">
-            <div class="text-5xl mb-4">📋</div>
-            <h4 class="text-xl font-bold mb-2 gradient-text">Layanan Publik</h4>
-            <p class="text-gray-600 mb-4 text-sm">Akses informasi layanan administrasi</p>
-            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8 md:mb-12">
+          <div class="fade-in-up glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-xl card-hover cursor-pointer">
+            <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">📋</div>
+            <h4 class="text-lg sm:text-xl font-bold mb-2 gradient-text">Layanan Publik</h4>
+            <p class="text-gray-600 mb-3 sm:mb-4 text-xs sm:text-sm">Akses informasi layanan administrasi</p>
+            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-xs sm:text-sm w-full">
               Lihat Layanan →
             </button>
           </div>
           
-          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer" style="animation-delay: 0.15s;">
-            <div class="text-5xl mb-4">📞</div>
-            <h4 class="text-xl font-bold mb-2 gradient-text">Kontak Darurat</h4>
-            <p class="text-gray-600 mb-4 text-sm">Hubungi layanan darurat</p>
-            <button class="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+          <div class="fade-in-up glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-xl card-hover cursor-pointer" style="animation-delay: 0.15s;">
+            <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">📞</div>
+            <h4 class="text-lg sm:text-xl font-bold mb-2 gradient-text">Kontak Darurat</h4>
+            <p class="text-gray-600 mb-3 sm:mb-4 text-xs sm:text-sm">Hubungi layanan darurat</p>
+            <button class="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-xs sm:text-sm w-full">
               Hubungi Kami →
             </button>
           </div>
           
-          <div class="fade-in-up glass-effect rounded-2xl p-6 text-center shadow-xl card-hover cursor-pointer" style="animation-delay: 0.3s;">
-            <div class="text-5xl mb-4">📄</div>
-            <h4 class="text-xl font-bold mb-2 gradient-text">Dokumen Publik</h4>
-            <p class="text-gray-600 mb-4 text-sm">Download formulir penting</p>
-            <button class="bg-gradient-to-r from-pink-500 to-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-sm w-full">
+          <div class="fade-in-up glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-xl card-hover cursor-pointer sm:col-span-2 md:col-span-1" style="animation-delay: 0.3s;">
+            <div class="text-4xl sm:text-5xl mb-3 sm:mb-4">📄</div>
+            <h4 class="text-lg sm:text-xl font-bold mb-2 gradient-text">Dokumen Publik</h4>
+            <p class="text-gray-600 mb-3 sm:mb-4 text-xs sm:text-sm">Download formulir penting</p>
+            <button class="bg-gradient-to-r from-pink-500 to-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all text-xs sm:text-sm w-full">
               Download →
             </button>
           </div>
@@ -933,41 +976,54 @@
 
   <!-- Scroll to Top Button -->
   <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
-    <i class="fas fa-arrow-up text-xl"></i>
+    <i class="fas fa-arrow-up text-lg sm:text-xl"></i>
   </div>
 
-  <!-- Modals (keeping all original modals and their content) -->
+  <!-- Modals -->
   <div id="newsModal" class="modal" onclick="closeModal('newsModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
       <span class="close-modal" onclick="closeModal('newsModal')">&times;</span>
-      <h2 id="modalTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
-      <div id="modalContent" class="text-gray-700 leading-relaxed"></div>
+      <h2 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 text-gray-800"></h2>
+      <div id="modalContent" class="text-gray-700 leading-relaxed text-sm sm:text-base"></div>
     </div>
   </div>
 
   <div id="galleryModal" class="modal" onclick="closeModal('galleryModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
       <span class="close-modal" onclick="closeModal('galleryModal')">&times;</span>
-      <h2 id="galleryTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
-      <div id="galleryContent" class="text-gray-700 leading-relaxed"></div>
+      <h2 id="galleryTitle" class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 text-gray-800"></h2>
+      <div id="galleryContent" class="text-gray-700 leading-relaxed text-sm sm:text-base"></div>
     </div>
   </div>
 
   <div id="statModal" class="modal" onclick="closeModal('statModal')">
     <div class="modal-content" onclick="event.stopPropagation()">
       <span class="close-modal" onclick="closeModal('statModal')">&times;</span>
-      <h2 id="statTitle" class="text-2xl md:text-3xl font-bold mb-4 text-gray-800"></h2>
-      <div id="statContent" class="text-gray-700 leading-relaxed"></div>
+      <h2 id="statTitle" class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 text-gray-800"></h2>
+      <div id="statContent" class="text-gray-700 leading-relaxed text-sm sm:text-base"></div>
     </div>
   </div>
 
   <script>
-    // All original JavaScript functions preserved
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.toggle('hidden');
+    });
+
+    // Toggle Dropdown (Desktop)
     function toggleDropdown() {
       const dropdown = document.getElementById('dropdown');
       if (dropdown) dropdown.classList.toggle('hidden');
     }
 
+    // Toggle Mobile Dropdown
+    function toggleMobileDropdown() {
+      const mobileDropdown = document.getElementById('mobile-dropdown');
+      if (mobileDropdown) mobileDropdown.classList.toggle('hidden');
+    }
+
+    // Close dropdown when clicking outside
     document.addEventListener('click', function(event) {
       const dropdownContainer = document.getElementById('dropdown-container');
       const dropdown = document.getElementById('dropdown');
@@ -976,6 +1032,7 @@
       }
     });
 
+    // Counter Animation
     function animateCounter() {
       const counters = document.querySelectorAll('.counter');
       if (!counters || counters.length === 0) return;
@@ -1000,6 +1057,7 @@
       });
     }
 
+    // Intersection Observer for Counter
     let hasAnimated = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1010,15 +1068,18 @@
       });
     }, { threshold: 0.3 });
 
+    // Scroll to Top
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Close Modal
     function closeModal(modalId) {
       const modal = document.getElementById(modalId);
       if (modal) modal.style.display = 'none';
     }
 
+    // Open News Modal
     function openNewsModal(newsId) {
       const modal = document.getElementById('newsModal');
       const title = document.getElementById('modalTitle');
@@ -1026,8 +1087,40 @@
       
       const newsData = {
         news1: {
-          title: 'Pembangunan Jalan Baru Tahap 2',
-          content: '<div class="space-y-4"><p class="text-gray-600 text-sm mb-4">📍 Kober • 🕒 2 hari lalu</p><p>Pemerintah Desa Kober melanjutkan proyek pembangunan infrastruktur...</p></div>'
+          title: 'Revitalisasi Museum Bank BRI sebagai Ikon Wisata Sejarah',
+          content: `<div class="space-y-4">
+            <p class="text-gray-600 text-sm mb-4">📍 Kedungwuluh • 🕒 2 hari lalu</p>
+            <p>Pemerintah setempat bersama pihak terkait mulai menjalankan rencana renovasi besar untuk Museum Bank Rakyat Indonesia (BRI). Langkah revitalisasi ini bertujuan untuk mempermodern fasilitas museum tanpa menghilangkan nilai historis dari bangunan aslinya.</p>
+            <p>Museum BRI yang berlokasi di Kedungwuluh ini menjadi saksi bisu perjalanan sejarah perbankan nasional Indonesia. Dengan revitalisasi ini, diharapkan museum dapat menarik lebih banyak wisatawan dan menjadi pusat edukasi sejarah ekonomi Indonesia.</p>
+            <p>Proyek ini melibatkan berbagai pihak termasuk Pemerintah Daerah, Bank BRI, dan para ahli konservasi bangunan bersejarah untuk memastikan bahwa setiap detail renovasi tetap menghormati nilai historis aslinya.</p>
+          </div>`
+        },
+        news2: {
+          title: 'Sentra Kerajinan Sandal Bandol Pasir Kidul Tembus Pasar Digital',
+          content: `<div class="space-y-4">
+            <p class="text-gray-600 text-sm mb-4">📍 Pasir Kidul • 🕒 3 hari lalu</p>
+            <p>Kerajinan Sandal Bandol (Ban Bodol), yang menjadi produk unggulan khas Pasir Kidul, kini mulai merambah ekosistem digital. Para pengrajin lokal terus berinovasi memanfaatkan limbah ban bekas menjadi alas kaki berkualitas tinggi yang diminati pasar luas.</p>
+            <p>Dengan bantuan pelatihan digital marketing dari pemerintah daerah, para pengrajin sandal bandol kini mampu memasarkan produk mereka melalui berbagai platform e-commerce dan media sosial.</p>
+            <p>Keberhasilan ini tidak hanya meningkatkan pendapatan pengrajin, tetapi juga membuka lapangan kerja baru bagi masyarakat sekitar dan membantu mengurangi limbah ban bekas yang mencemari lingkungan.</p>
+          </div>`
+        },
+        news3: {
+          title: 'Peningkatan Kunjungan Edukasi di Museum Jenderal Soedirman',
+          content: `<div class="space-y-4">
+            <p class="text-gray-600 text-sm mb-4">📍 Karanglewas • 🕒 5 hari lalu</p>
+            <p>Museum Panglima Besar TNI Jenderal Soedirman yang terletak di Karanglewas terus menjadi destinasi utama wisata sejarah bagi masyarakat dan pelajar. Sebagai monumen peringatan jasa pahlawan nasional, museum ini menawarkan pengalaman edukasi yang mendalam mengenai perjuangan kemerdekaan Indonesia.</p>
+            <p>Dalam beberapa bulan terakhir, museum mencatat peningkatan signifikan jumlah kunjungan, terutama dari kalangan pelajar dan mahasiswa yang melakukan studi wisata sejarah.</p>
+            <p>Pengelola museum terus meningkatkan fasilitas dan program edukasi interaktif untuk memberikan pengalaman belajar yang lebih menarik bagi pengunjung dari segala usia.</p>
+          </div>`
+        },
+        news4: {
+          title: 'Edukasi dan Rekreasi Unik di Taman Rasam Kober',
+          content: `<div class="space-y-4">
+            <p class="text-gray-600 text-sm mb-4">📍 Kober • 🕒 1 minggu lalu</p>
+            <p>Taman Rasam kini menjadi salah satu destinasi favorit masyarakat Kober untuk mengisi waktu luang bersama keluarga. Menawarkan konsep ruang terbuka hijau yang edukatif, taman ini menyuguhkan pemandangan unik karena letaknya yang bersinggungan langsung dengan jalur rel kereta api.</p>
+            <p>Pengunjung dapat menikmati suasana santai sambil melihat kereta api yang berlalu lalang. Taman ini juga dilengkapi dengan berbagai fasilitas seperti area bermain anak, jogging track, dan spot foto Instagram-able.</p>
+            <p>Pemerintah desa berencana menambah berbagai program edukasi lingkungan dan kegiatan komunitas untuk menjadikan Taman Rasam sebagai pusat aktivitas masyarakat yang lebih hidup dan bermanfaat.</p>
+          </div>`
         }
       };
       
@@ -1038,16 +1131,148 @@
       }
     }
 
+    // Open Gallery Modal
     function openGalleryModal(id) {
       const modal = document.getElementById('galleryModal');
-      modal.style.display = 'block';
+      const title = document.getElementById('galleryTitle');
+      const content = document.getElementById('galleryContent');
+      
+      const galleryData = {
+        1: {
+          title: 'Rapat Musrenbang',
+          content: `<div class="space-y-4">
+            <img src="image/rapat-musrenbang.jpg" alt="Rapat Musrenbang" class="w-full rounded-xl mb-4" onerror="this.src='https://via.placeholder.com/800x600/667eea/ffffff?text=Rapat+Musrenbang'">
+            <p>Musyawarah Perencanaan Pembangunan (Musrenbang) Kecamatan Purwokerto Barat dihadiri oleh seluruh perwakilan desa dan stakeholder terkait untuk membahas program pembangunan tahun mendatang.</p>
+            <p>Dalam forum ini, berbagai usulan pembangunan dari masyarakat dibahas secara partisipatif untuk memastikan program pembangunan sesuai dengan kebutuhan riil masyarakat.</p>
+          </div>`
+        },
+        2: {
+          title: 'Festival HUT Banyumas',
+          content: `<div class="space-y-4">
+            <img src="image/kirab-pusaka.jpg" alt="Festival HUT" class="w-full rounded-xl mb-4" onerror="this.src='https://via.placeholder.com/800x600/f093fb/333333?text=Festival+HUT'">
+            <p>Perayaan HUT Kabupaten Banyumas diramaikan dengan berbagai kegiatan budaya dan kirab pusaka yang melibatkan seluruh masyarakat Purwokerto Barat.</p>
+            <p>Festival ini menampilkan berbagai atraksi seni tradisional, pameran UMKM, dan lomba-lomba yang meriah, menunjukkan kekayaan budaya dan kreativitas masyarakat Banyumas.</p>
+          </div>`
+        },
+        3: {
+          title: 'Workshop Kewirausahaan',
+          content: `<div class="space-y-4">
+            <img src="image/workshop.jpg" alt="Workshop" class="w-full rounded-xl mb-4" onerror="this.src='https://via.placeholder.com/800x600/10b981/ffffff?text=Workshop'">
+            <p>Workshop kewirausahaan diadakan untuk memberdayakan UMKM lokal dengan memberikan pelatihan manajemen bisnis, digital marketing, dan akses permodalan.</p>
+            <p>Kegiatan ini mendapat sambutan positif dari para pelaku UMKM dan diharapkan dapat meningkatkan daya saing produk lokal di pasar yang lebih luas.</p>
+          </div>`
+        }
+      };
+      
+      if (galleryData[id]) {
+        title.textContent = galleryData[id].title;
+        content.innerHTML = galleryData[id].content;
+        modal.style.display = 'block';
+      }
     }
 
+    // Show Stat Detail
     function showStatDetail(type) {
       const modal = document.getElementById('statModal');
-      modal.style.display = 'block';
+      const title = document.getElementById('statTitle');
+      const content = document.getElementById('statContent');
+      
+      const statData = {
+        penduduk: {
+          title: 'Demografi Penduduk',
+          content: `<div class="space-y-4">
+            <p>Kecamatan Purwokerto Barat memiliki total populasi sekitar 85.432 jiwa yang tersebar di 7 kelurahan/desa.</p>
+            <div class="bg-blue-50 p-4 rounded-xl mt-4">
+              <h5 class="font-bold mb-2 text-blue-800">Distribusi Penduduk:</h5>
+              <ul class="space-y-2 text-sm">
+                <li>• Laki-laki: 42.156 jiwa (49,3%)</li>
+                <li>• Perempuan: 43.276 jiwa (50,7%)</li>
+                <li>• Kepadatan: ±3.650 jiwa/km²</li>
+              </ul>
+            </div>
+            <p class="text-sm text-gray-600 mt-4">Data per Januari 2026</p>
+          </div>`
+        },
+        desa: {
+          title: 'Kelurahan/Desa',
+          content: `<div class="space-y-4">
+            <p>Kecamatan Purwokerto Barat terdiri dari 7 kelurahan/desa:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl">
+                <h5 class="font-bold text-blue-800">1. Kober</h5>
+              </div>
+              <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-xl">
+                <h5 class="font-bold text-purple-800">2. Kedungwuluh</h5>
+              </div>
+              <div class="bg-gradient-to-br from-pink-50 to-pink-100 p-4 rounded-xl">
+                <h5 class="font-bold text-pink-800">3. Pasir Muncang</h5>
+              </div>
+              <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-xl">
+                <h5 class="font-bold text-green-800">4. Rejasari</h5>
+              </div>
+              <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-xl">
+                <h5 class="font-bold text-yellow-800">5. Bantarsoka</h5>
+              </div>
+              <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-4 rounded-xl">
+                <h5 class="font-bold text-indigo-800">6. Pasir Kidul</h5>
+              </div>
+              <div class="bg-gradient-to-br from-red-50 to-red-100 p-4 rounded-xl sm:col-span-2">
+                <h5 class="font-bold text-red-800">7. Karanglewas Lor</h5>
+              </div>
+            </div>
+          </div>`
+        },
+        luas: {
+          title: 'Luas Wilayah',
+          content: `<div class="space-y-4">
+            <p>Kecamatan Purwokerto Barat memiliki luas wilayah sekitar 23,4 km².</p>
+            <div class="bg-green-50 p-4 rounded-xl mt-4">
+              <h5 class="font-bold mb-2 text-green-800">Komposisi Lahan:</h5>
+              <ul class="space-y-2 text-sm">
+                <li>• Pemukiman: 14,2 km² (60,7%)</li>
+                <li>• Pertanian: 5,1 km² (21,8%)</li>
+                <li>• Fasilitas Umum: 2,8 km² (12,0%)</li>
+                <li>• Lainnya: 1,3 km² (5,5%)</li>
+              </ul>
+            </div>
+            <p class="text-sm text-gray-600 mt-4">Wilayah strategis dengan akses yang baik ke berbagai fasilitas publik dan infrastruktur.</p>
+          </div>`
+        },
+        umkm: {
+          title: 'UMKM Aktif',
+          content: `<div class="space-y-4">
+            <p>Terdapat sekitar 245 UMKM aktif di Kecamatan Purwokerto Barat yang bergerak di berbagai sektor.</p>
+            <div class="bg-orange-50 p-4 rounded-xl mt-4">
+              <h5 class="font-bold mb-2 text-orange-800">Kategori UMKM:</h5>
+              <ul class="space-y-2 text-sm">
+                <li>• Kuliner: 98 unit (40%)</li>
+                <li>• Kerajinan: 67 unit (27%)</li>
+                <li>• Jasa: 45 unit (18%)</li>
+                <li>• Perdagangan: 35 unit (15%)</li>
+              </ul>
+            </div>
+            <p class="text-sm text-gray-600 mt-4">UMKM lokal terus berkembang dan mendapat dukungan dari pemerintah daerah melalui berbagai program pemberdayaan.</p>
+          </div>`
+        }
+      };
+      
+      if (statData[type]) {
+        title.textContent = statData[type].title;
+        content.innerHTML = statData[type].content;
+        modal.style.display = 'block';
+      }
     }
 
+    // Close modal when pressing ESC
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal('newsModal');
+        closeModal('galleryModal');
+        closeModal('statModal');
+      }
+    });
+
+    // Initialize on DOM Load
     document.addEventListener('DOMContentLoaded', () => {
       const statsSection = document.querySelector('.grid.grid-cols-2');
       if (statsSection) observer.observe(statsSection);

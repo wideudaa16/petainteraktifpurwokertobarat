@@ -11,9 +11,6 @@
     <!-- OpenLayers CSS -->
     <link rel="stylesheet" href="./resources/ol.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
-    <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
-    <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
     <link rel="stylesheet" href="./resources/qgis2web.css">
     
@@ -193,81 +190,161 @@
             bottom: 0;
         }
 
-        /* OpenLayers Controls Layout */
-        .ol-control {
-            background-color: rgba(255,255,255,0.4) !important;
-            padding: 2px !important;
+        /* Sidebar */
+        :root { 
+            --sidebar-w: 340px; 
+            --accent1: #667eea; 
+            --accent2: #764ba2; 
         }
 
-        /* Zoom Control */
-        .ol-zoom {
-            top: 90px !important;
-            left: 10px !important;
-            border: none !important;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
-            border-radius: 10px !important;
-            overflow: hidden !important;
+        .sidebar {
+            position: absolute; 
+            top: 88px; 
+            left: 20px; 
+            width: var(--sidebar-w); 
+            max-height: calc(100vh - 120px);
+            border-radius: 16px;
+            background: #fff; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12); 
+            z-index: 995; 
+            overflow: hidden;
+            transition: transform .35s ease;
         }
 
-        .ol-zoom button {
-            width: 44px !important;
-            height: 44px !important;
-            line-height: 44px !important;
-            font-size: 20px !important;
-            color: #444 !important;
-            background: white !important;
-            border: none !important;
-            transition: all 0.2s !important;
+        .sidebar.collapsed { 
+            transform: translateX(calc(-1 * (var(--sidebar-w) + 40px))); 
         }
 
-        .ol-zoom button:hover {
-            background: #f8f9fa !important;
-            color: #2563eb !important;
+        .sidebar-header {
+            padding: 14px 16px; 
+            font-weight: 700; 
+            color: #fff; 
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            display: flex; 
+            gap: 10px; 
+            align-items: center; 
+            font-size: 15px;
         }
 
-        /* Layer Switcher */
-        .layer-switcher {
-            top: 190px !important;
-            left: 10px !important;
-            border: none !important;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
-            border-radius: 10px !important;
+        .sidebar-content { 
+            max-height: calc(100vh - 220px); 
+            overflow-y: auto; 
+            padding: 12px 14px; 
         }
 
-        .layer-switcher button {
-            width: 44px !important;
-            height: 44px !important;
-            background: white !important;
-            border-radius: 10px !important;
-            border: none !important;
+        .layer-group-title { 
+            font-weight: 700; 
+            margin: 8px 6px 10px; 
+            color: #333; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-size: 14px; 
         }
 
-        .layer-switcher button:hover {
-            background: #f8f9fa !important;
+        .layer-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 9px; 
+            background: #f6f8fb; 
+            border-radius: 10px; 
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            transition: .2s; 
         }
 
-        /* Search Control */
-        .search-layer {
-            top: 90px !important;
-            right: 10px !important;
-            left: auto !important;
-            width: 300px !important;
-            border-radius: 10px !important;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+        .layer-item:hover { 
+            transform: translateX(6px); 
+            background: #eef4ff; 
         }
 
-        .search-layer input {
-            border-radius: 10px !important;
-            padding: 10px 15px !important;
-            border: 1px solid #e2e8f0 !important;
-            box-shadow: none !important;
-            height: 44px !important;
-            background: white !important;
+        .layer-item label { 
+            font-size: 14px; 
+            cursor: pointer; 
+            margin: 0; 
+            flex: 1;
         }
 
-        .search-layer input:focus {
-            outline: none !important;
-            border-color: #2563eb !important;
+        .toggle-sidebar-btn {
+            position: absolute; 
+            top: 98px; 
+            left: calc(var(--sidebar-w) + 42px); 
+            width: 42px; 
+            height: 42px; 
+            z-index: 996;
+            background: #fff; 
+            border-radius: 10px; 
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12); 
+            border: none; 
+            cursor: pointer;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: .25s; 
+            font-size: 18px; 
+            color: var(--accent1);
+        }
+
+        .toggle-sidebar-btn:hover { 
+            background: var(--accent1); 
+            color: white; 
+        }
+
+        .sidebar.collapsed + .toggle-sidebar-btn { 
+            left: 22px; 
+        }
+
+        /* Map Controls */
+        .map-controls { 
+            position: absolute; 
+            right: 20px; 
+            top: 88px; 
+            z-index: 997; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+        }
+
+        .control-btn { 
+            width: 44px; 
+            height: 44px; 
+            border-radius: 12px; 
+            border: none; 
+            background: white; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            color: var(--accent1); 
+            font-size: 18px; 
+            transition: .25s; 
+        }
+
+        .control-btn:hover { 
+            background: var(--accent1); 
+            color: white; 
+            transform: translateY(-3px); 
+        }
+
+        .control-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Coordinates Box */
+        .coords-box { 
+            position: absolute; 
+            left: 20px; 
+            bottom: 50px; 
+            z-index: 997; 
+            background: white; 
+            padding: 9px 13px; 
+            border-radius: 10px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+            font-family: monospace; 
+            color: #333; 
+            font-size: 13px; 
         }
 
         /* Popup Style */
@@ -314,6 +391,7 @@
             right: 8px;
             font-size: 20px;
             color: #999;
+            cursor: pointer;
         }
 
         .ol-popup-closer:hover {
@@ -322,63 +400,6 @@
 
         .ol-popup-closer:after {
             content: "✖";
-        }
-
-        #popup-content {
-            font-size: 14px;
-            font-family: Arial, sans-serif;
-        }
-
-        #popup-content table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        #popup-content th {
-            color: #2563eb;
-            font-weight: 600;
-            padding: 8px;
-            text-align: left;
-            background: #f8f9fa;
-            font-size: 13px;
-        }
-
-        #popup-content td {
-            padding: 8px;
-            border-bottom: 1px solid #e5e7eb;
-            color: #333;
-        }
-
-        #popup-content tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Mouse Position Display */
-        .mouse-position-wrapper {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-            z-index: 1000;
-            font-weight: 500;
-            color: #444;
-        }
-
-        /* Scale Control */
-        .ol-scale-line {
-            bottom: 10px !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px) !important;
-            padding: 4px 8px !important;
-            border-radius: 8px !important;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
         }
 
         /* Loading */
@@ -431,10 +452,66 @@
             font-size: 13px;
         }
 
+        /* Zoom Level Indicator */
+        .zoom-level {
+            position: absolute;
+            top: 88px;
+            right: 74px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+            z-index: 998;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        /* OpenLayers Overrides */
+        .ol-control {
+            background-color: rgba(255,255,255,0.4) !important;
+            padding: 2px !important;
+        }
+
+        .ol-zoom {
+            display: none !important;
+        }
+
+        .ol-attribution {
+            bottom: 10px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            padding: 4px 8px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+            font-size: 11px !important;
+        }
+
+        .ol-attribution button {
+            display: none !important;
+        }
+
+        /* Label Styling */
+        .ol-overlay-container {
+            pointer-events: none;
+        }
+
+        .ol-overlay-container.ol-selectable {
+            pointer-events: auto;
+        }
+
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .nav-title {
                 font-size: 18px;
+            }
+
+            .nav-icon {
+                font-size: 22px;
             }
 
             .nav-buttons {
@@ -452,18 +529,78 @@
                 top: 140px;
             }
 
-            .ol-zoom {
-                top: 150px !important;
+            .sidebar { 
+                left: 6px; 
+                right: 6px;
+                width: calc(100% - 12px); 
+                top: 150px; 
+                max-height: calc(100vh - 170px);
             }
 
-            .layer-switcher {
-                top: 250px !important;
+            .toggle-sidebar-btn { 
+                left: 6px; 
+                top: 210px; 
             }
 
-            .search-layer {
-                top: 150px !important;
-                width: calc(100% - 20px) !important;
-                right: 10px !important;
+            .sidebar.collapsed + .toggle-sidebar-btn { 
+                left: 6px; 
+            }
+
+            .map-controls {
+                top: 150px;
+                right: 10px;
+            }
+
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .coords-box {
+                left: 10px;
+                bottom: 40px;
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .zoom-level {
+                top: 150px;
+                right: 60px;
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-title {
+                font-size: 16px;
+            }
+
+            .btn {
+                font-size: 12px;
+                padding: 7px 12px;
+            }
+
+            .sidebar {
+                top: 145px;
+                max-height: calc(100vh - 165px);
+            }
+
+            .sidebar-header {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+
+            .layer-item {
+                padding: 7px;
+                font-size: 13px;
+            }
+
+            .control-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 15px;
             }
         }
     </style>
@@ -512,11 +649,36 @@
             <a href="#" id="popup-closer" class="ol-popup-closer"></a>
             <div id="popup-content"></div>
         </div>
-        
-        <div class="mouse-position-wrapper">
-            <span id="coord-display">Lat: -7.42846 | Lng: 109.2205</span>
-        </div>
     </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header"><i class="fas fa-layer-group"></i> &nbsp;Katalog Layer</div>
+        <div class="sidebar-content" id="layerControl"></div>
+    </div>
+
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn" title="Toggle layer">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Map Controls -->
+    <div class="map-controls">
+        <button class="control-btn" id="btnHome" title="Kembali ke posisi awal">
+            <i class="fas fa-home"></i>
+        </button>
+        <button class="control-btn" id="btnZoomIn" title="Perbesar peta">
+            <i class="fas fa-plus"></i>
+        </button>
+        <button class="control-btn" id="btnZoomOut" title="Perkecil peta">
+            <i class="fas fa-minus"></i>
+        </button>
+    </div>
+
+    <!-- Zoom Level Display -->
+    <div class="zoom-level" id="zoomLevel">Zoom: 15</div>
+
+    <!-- Coordinates Display -->
+    <div class="coords-box" id="coords">Lat: - | Lng: -</div>
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -527,16 +689,13 @@
         </div>
     </div>
 
-    <!-- OpenLayers JS -->
+    <!-- OpenLayers JS - Urutan yang benar -->
     <script src="resources/qgis2web_expressions.js"></script>
     <script src="resources/proj4.js"></script>
     <script>proj4.defs('EPSG:3857','+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs');</script>
     <script src="./resources/functions.js"></script>
     <script src="./resources/ol.js"></script>
-    <script src="resources/horsey.min.js"></script>
-    <script src="resources/ol-search-layer.js"></script>
     <script src="./resources/ol-layerswitcher.js"></script>
-    <script src="resources/photon-geocoder-autocomplete.min.js"></script>
     
     <!-- Load GeoJSON Layers -->
     <script src="layers/Kober_1.js"></script>
@@ -561,47 +720,229 @@
     <script src="styles/KantorPemerintahan_9_style.js"></script>
     
     <script src="./layers/layers.js" type="text/javascript"></script> 
-    <script src="./resources/Autolinker.min.js"></script>
     <script src="./resources/qgis2web.js"></script>
 
     <script>
-        // Dropdown Toggle
-        function toggleDropdown() {
-            const menu = document.getElementById('dropdownMenu');
-            menu.classList.toggle('active');
+        // Tunggu sampai map benar-benar siap
+        function waitForMap(callback) {
+            if (typeof map !== 'undefined' && map) {
+                callback();
+            } else {
+                setTimeout(() => waitForMap(callback), 100);
+            }
         }
 
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(event) {
-            const dropdown = document.querySelector('.dropdown');
-            const menu = document.getElementById('dropdownMenu');
+        waitForMap(function() {
+            console.log('Map loaded successfully');
             
-            if (!dropdown.contains(event.target)) {
-                menu.classList.remove('active');
-            }
-        });
+            // Dropdown Toggle
+            window.toggleDropdown = function() {
+                const menu = document.getElementById('dropdownMenu');
+                menu.classList.toggle('active');
+            };
 
-        // Update Mouse Position Display
-        if (typeof map !== 'undefined') {
-            map.on('pointermove', function(evt) {
-                var coords = ol.proj.toLonLat(evt.coordinate);
-                var lat = coords[1].toFixed(5);
-                var lon = coords[0].toFixed(5);
-                document.getElementById('coord-display').innerHTML = "Lat: " + lat + " | Lng: " + lon;
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const dropdown = document.querySelector('.dropdown');
+                const menu = document.getElementById('dropdownMenu');
+                
+                if (dropdown && menu && !dropdown.contains(event.target)) {
+                    menu.classList.remove('active');
+                }
             });
-        }
 
-        // Hide loading overlay
-        setTimeout(function() {
-            const loadingEl = document.getElementById('loadingOverlay');
-            if (loadingEl) {
-                loadingEl.style.opacity = '0';
-                loadingEl.style.transition = 'opacity 0.3s ease';
-                setTimeout(function() {
-                    loadingEl.classList.add('hidden');
-                }, 300);
+            // Sidebar Toggle
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggleSidebarBtn');
+
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    setTimeout(() => {
+                        if (map && map.updateSize) {
+                            map.updateSize();
+                        }
+                    }, 400);
+                });
             }
-        }, 1000);
+
+            // Get map view
+            const view = map.getView();
+            
+            // Zoom In Function
+            document.getElementById('btnZoomIn').addEventListener('click', () => {
+                const currentZoom = view.getZoom();
+                view.animate({
+                    zoom: currentZoom + 1,
+                    duration: 250
+                });
+            });
+
+            // Zoom Out Function
+            document.getElementById('btnZoomOut').addEventListener('click', () => {
+                const currentZoom = view.getZoom();
+                view.animate({
+                    zoom: currentZoom - 1,
+                    duration: 250
+                });
+            });
+
+            // Home Button - Kembali ke extent awal
+            document.getElementById('btnHome').addEventListener('click', () => {
+                // Dapatkan extent dari layer pertama atau gunakan extent default
+                try {
+                    const layers = map.getLayers();
+                    if (layers && layers.getLength() > 0) {
+                        const firstLayer = layers.item(0);
+                        if (firstLayer && firstLayer.getSource) {
+                            const source = firstLayer.getSource();
+                            if (source && source.getExtent) {
+                                const extent = source.getExtent();
+                                view.fit(extent, {
+                                    duration: 1000,
+                                    padding: [50, 50, 50, 50]
+                                });
+                            }
+                        }
+                    } else {
+                        // Fallback: reset ke zoom level awal
+                        view.animate({
+                            center: view.getCenter(),
+                            zoom: 15,
+                            duration: 1000
+                        });
+                    }
+                } catch (e) {
+                    console.log('Error resetting view:', e);
+                    view.setZoom(15);
+                }
+            });
+
+            // Keyboard shortcuts untuk zoom
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '+' || e.key === '=') {
+                    e.preventDefault();
+                    document.getElementById('btnZoomIn').click();
+                } else if (e.key === '-' || e.key === '_') {
+                    e.preventDefault();
+                    document.getElementById('btnZoomOut').click();
+                }
+            });
+
+            // Update zoom level display
+            function updateZoomDisplay() {
+                try {
+                    const zoom = Math.round(view.getZoom());
+                    document.getElementById('zoomLevel').textContent = 'Zoom: ' + zoom;
+                } catch (e) {
+                    console.log('Error updating zoom display:', e);
+                }
+            }
+
+            // Listen to zoom changes
+            view.on('change:resolution', updateZoomDisplay);
+            updateZoomDisplay();
+
+            // Update Mouse Position Display
+            map.on('pointermove', function(evt) {
+                try {
+                    const coords = ol.proj.toLonLat(evt.coordinate);
+                    const lat = coords[1].toFixed(5);
+                    const lon = coords[0].toFixed(5);
+                    document.getElementById('coords').innerHTML = "Lat: " + lat + " | Lng: " + lon;
+                } catch (e) {
+                    console.log('Error updating coordinates:', e);
+                }
+            });
+
+            // Layer Control Sidebar
+            function populateLayerControl() {
+                const layerControlEl = document.getElementById('layerControl');
+                
+                let html = '<div class="layer-group"><div class="layer-group-title"><i class="fas fa-layer-group"></i>&nbsp; Layer Peta</div>';
+                
+                const layerConfigs = [
+                    { name: 'Kober', label: 'Batas Desa Kober', icon: '🗺️' },
+                    { name: 'bangunan', label: 'Bangunan', icon: '🏠' },
+                    { name: 'Jalan', label: 'Jalan', icon: '🛣️' },
+                    { name: 'RelKeretaApi', label: 'Rel Kereta Api', icon: '🚂' },
+                    { name: 'Sungai', label: 'Sungai', icon: '🌊' },
+                    { name: 'Pendidikan', label: 'Pendidikan', icon: '🏫' },
+                    { name: 'Lapangan', label: 'Lapangan', icon: '⚽' },
+                    { name: 'FasilitasKesehatan', label: 'Fasilitas Kesehatan', icon: '🏥' },
+                    { name: 'KantorPemerintahan', label: 'Kantor Pemerintahan', icon: '🏛️' }
+                ];
+
+                layerConfigs.forEach(layer => {
+                    html += `<div class="layer-item">
+                        <input type="checkbox" class="layer-checkbox" id="layer-${layer.name}" checked style="width:15px;height:15px"/>
+                        <label for="layer-${layer.name}" style="flex: 1;">${layer.icon} ${layer.label}</label>
+                    </div>`;
+                });
+
+                html += '</div>';
+                layerControlEl.innerHTML = html;
+
+                // Add event listeners for layer toggles
+                document.querySelectorAll('.layer-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        const layerName = this.id.replace('layer-', '');
+                        toggleLayerVisibility(layerName, this.checked);
+                    });
+                });
+            }
+
+            function toggleLayerVisibility(layerName, visible) {
+                try {
+                    map.getLayers().forEach(layer => {
+                        const title = layer.get('title');
+                        if (title) {
+                            const normalizedTitle = title.toLowerCase().replace(/[\s_-]/g, '');
+                            const normalizedLayerName = layerName.toLowerCase().replace(/[\s_-]/g, '');
+                            
+                            if (normalizedTitle.includes(normalizedLayerName) || 
+                                normalizedLayerName.includes(normalizedTitle)) {
+                                layer.setVisible(visible);
+                            }
+                        }
+                    });
+                } catch (e) {
+                    console.log('Error toggling layer:', e);
+                }
+            }
+
+            // Initialize layer control
+            setTimeout(() => {
+                populateLayerControl();
+            }, 500);
+
+            // Hide loading overlay
+            setTimeout(function() {
+                const loadingEl = document.getElementById('loadingOverlay');
+                if (loadingEl) {
+                    loadingEl.style.opacity = '0';
+                    loadingEl.style.transition = 'opacity 0.3s ease';
+                    setTimeout(function() {
+                        loadingEl.classList.add('hidden');
+                    }, 300);
+                }
+            }, 1500);
+
+            // Popup closer
+            const popupCloser = document.getElementById('popup-closer');
+            const popup = document.getElementById('popup');
+            
+            if (popupCloser) {
+                popupCloser.onclick = function() {
+                    if (popup) {
+                        popup.style.display = 'none';
+                    }
+                    return false;
+                };
+            }
+
+            console.log('All map controls initialized successfully');
+        });
     </script>
 </body>
 </html>
